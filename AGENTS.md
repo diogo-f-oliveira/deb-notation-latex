@@ -2,10 +2,13 @@
 
 Shared rules for AI agents working in this repository.
 
-The plan is a Claude doc: <https://claude.ai/artifact/CQU8jhmyBVfzZwBqMzPP1i>.
-It records the author's decisions. Read it before starting work, and read it
-again when a task depends on a decision. Do not edit the plan unless the
-author asks.
+The project started from a kickoff plan, a Claude doc:
+<https://claude.ai/artifact/CQU8jhmyBVfzZwBqMzPP1i>. It is a record of the
+starting point and is not kept up to date. Never edit it. Where it and this
+repository disagree, the repository wins.
+
+Current decisions live in `docs/`, starting with `docs/format-decision.md`.
+Read them before starting work.
 
 ## Rules
 
@@ -13,24 +16,29 @@ author asks.
   messages.
 - Never invent symbols or meanings. Each symbol cites a section of the
   notation document in `sources/`.
-- Ask before changing a decision recorded in the plan.
+- Ask before changing a decision recorded in `docs/`.
 - Commit only when the author asks.
 
 ## Format and layout
 
-- The package starts as a plain `.sty`. Move to `.dtx`/`.ins` only before a
-  CTAN upload.
-- This layout assumes the format decision (`docs/format-decision.md`)
-  includes a `.sty`. Adjust it if the decision says otherwise.
+- The package ships two outputs generated from one source: `debtheory.sty`
+  and a copy-in `debtheory-macros.tex` (`docs/format-decision.md`). Never
+  edit a generated file by hand.
+- How the outputs are generated (docstrip, the `.sty` loading the `.tex`,
+  or a script) is still open. Ask before choosing; the layout below changes
+  with that choice.
+- Each output must work as a single file placed next to the main `.tex`,
+  with no subfolders.
 
 ```text
 debtheory/
   AGENTS.md            shared rules for AI agents
   README.md            install, quick start, license
-  debtheory.sty        the package
+  debtheory.sty        the package (generated)
+  debtheory-macros.tex copy-in macros (generated)
   doc/debtheory-doc.tex   manual, symbol table from the registry
   tests/               small .tex files, one per feature or option
-  sources/             notation PDF, AmP lists (git-ignored if needed)
+  sources/             notation PDF, thesis macros (git-ignored)
   build.lua            l3build config (tests + CTAN zip)
   .github/workflows/   CI: compile tests and manual on TeX Live
 ```
@@ -39,12 +47,14 @@ debtheory/
 
 - Use `l3build` with regression tests, run in GitHub Actions on a current
   TeX Live.
-- pdfLaTeX and LuaLaTeX must both work.
+- These engines must all work: LaTeX in DVI mode, pdfLaTeX, XeLaTeX and
+  LuaLaTeX. Elsevier's Editorial Manager and arXiv compile with the first
+  three; see `docs/format-decision.md`.
 
 ## Sources
 
 - `sources/`: the DEB notation document and the thesis macros
-  (`phd_thesis_deb_macros.tex`). Git-ignored.
+  (`phd_thesis_deb_macros.tex`). Git-ignored: kept local, never committed.
 - The author's PhD thesis repository is read-only. Read and copy from it
   only; never edit, build or commit there.
 - Kooijman (2010) book: Zotero item `YUXEYII6`. Use it only to settle gaps or

@@ -1,3 +1,9 @@
+## Project-specific
+# Source documents (notation PDF, thesis macros): kept local only
+sources/
+# l3build output
+build/
+
 ## Core latex/pdflatex auxiliary files:
 *.aux
 *.lof
