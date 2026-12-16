@@ -22,7 +22,7 @@ write, not one per symbol.
   `\nO`.
 - This set replaces the `shortnames` option of the kickoff plan.
 
-## The set: 28 commands
+## The set: 31 commands
 
 "Thesis" gives the name in `sources/phd_thesis_deb_macros.tex`.
 
@@ -46,7 +46,7 @@ write, not one per symbol.
 follows from its rules: process `X`, index `m` for maximum, braces for
 "per surface area" (`spec/thesis-macros.md`).
 
-### Families with an index (9)
+### Families with an index (12)
 
 | Command | Output | Example | Thesis |
 | --- | --- | --- | --- |
@@ -59,10 +59,21 @@ follows from its rules: process `X`, index `m` for maximum, braces for
 | `\vmatlevel{#1}` | `v_H^{#1}` | `\vmatlevel{b}` | `\vhb` |
 | `\umatlevel{#1}` | `u_H^{#1}` | `\umatlevel{b}` | |
 | `\Umatlevel{#1}` | `U_H^{#1}` | `\Umatlevel{b}` | |
+| `\Vmatlevel{#1}` (provisional) | `V_H^{#1}` | `\Vmatlevel{b}` | |
+| `\matratio{#1}` | `s_H^{#1}` | `\matratio{bp}` | |
+| `\repbufdens{#1}` | `[E_R^{#1}]` | `\repbufdens{j}` | |
 
-The last three are the symbols the notation document calls "scaled
-maturity" (p. 11). `e_H^b` and `e_H^p`, scaled maturity *density* (p. 8),
-are not included.
+- `v_H`, `u_H` and `U_H` are the symbols the notation document calls
+  "scaled maturity" (p. 11). `V_H` is a fourth one, from the AmP code. The author
+  is unsure it is needed, because the book uses `V_H` for other
+  quantities; it is kept for now.
+  `e_H^b` and `e_H^p`, scaled maturity *density* (p. 8), are not included.
+- `\matratio` is the maturity ratio (p. 10). `s_H` without an index is the
+  rejuvenation stress coefficient, written in plain LaTeX.
+- `\repbufdens` is the reproduction buffer density at a life-history event.
+- `\kdot{E}` also covers the AmP parameter `k_E` of model `ssj`.
+
+`docs/symbol-scope.md` gives the sources for `V_H` and `[E_R^j]`.
 
 ### Matrices and vectors (8)
 
@@ -87,22 +98,29 @@ question is whether to shorten `dot` to `d`, `bar` to `b`, and `level` to
 | `\pdot`, `\Jdot`, `\kdot` | `\pd`, `\Jd`, `\kd` |
 | `\mubar` | `\mub` (the thesis name) |
 | `\matlevel` | `\matlvl` or `\matl` |
-| `\vmatlevel`, `\umatlevel`, `\Umatlevel` | `\vmatlvl`, … or `\vmatl`, … |
+| `\vmatlevel`, `\umatlevel`, `\Umatlevel`, `\Vmatlevel` | `\vmatlvl`, … or `\vmatl`, … |
+| `\repbufdens` | `\repdens` |
 
-Also to decide: the name of `\vc`. `\vdot` is not available, because the
+Also to decide: whether `\Vmatlevel` is needed, and the names of
+`\matratio` and `\vc`. `\vdot` is not available, because the
 `physics` package defines it.
 
 ## Checks
 
 Run on 2026-12-16 with TeX Live 2026:
 
-- A demo with all 28 commands compiles with LaTeX (DVI), pdfLaTeX,
+- A demo with all 31 commands compiles with LaTeX (DVI), pdfLaTeX,
   XeLaTeX and LuaLaTeX.
 - No name, current or shorter, is taken with `elsarticle`, `amsmath`,
   `amssymb`, `mathtools`, `bm`, `siunitx`, `physics`, `mhchem` and
   `hyperref` loaded.
-- `de-macro` expands all 28. The expanded demo compiles and its PDF has
+- `de-macro` expands all 31. The expanded demo compiles and its PDF has
   the same text as the original.
+- Compared with AmP (`spec/amp-names.csv`): every core parameter of the
+  standard model that has a dot, brackets or braces can be written with
+  the set: `\Fm`, `\vc`, `\pM`, `\pT`, `\kdot{J}`, `\EG` and `\ha`. The
+  other fixed symbols are AmP compound parameters or statistics: `\pAm`,
+  `\pXm`, `\Em`, `\rB` and `\Linf`. The extra core parameters of the
+  typified models can also be written with the set or in plain LaTeX.
 
-Not tested: TeX Live 2022 (Editorial Manager). The fixed symbols are
-still to be compared with the AmP standard-model parameter list.
+Not tested: TeX Live 2022 (Editorial Manager).

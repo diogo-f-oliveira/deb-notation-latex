@@ -32,6 +32,20 @@ diffusivity are left out because they are not DEB-specific.
     `\phi_{\underline{x}}`, `\Phi_{\underline{x}}`, `\dot{D}`); out of
     scope.
 
+The package covers symbols for parameters and variables. Commands for
+AmP data sets (for example `ab` or `Lp` in `mydata` files) may come in a
+later version (decided 2026-12-16).
+
+Two symbols are in scope although the notation list has no row for them
+(decided 2026-12-16):
+
+- `[E_R^j]`, the reproduction buffer density at a life-history event
+  (AmP: `E_Rj`). It follows from `E_R` (p. 8), the bracket rule S5 and
+  the event indices (p. 4). Kooijman (2010, p. 73) uses `[E_R]`.
+- `V_H = U_H/(1-\kappa)`, a scaled maturity (dimension `tL^2`). Its source
+  is the AmP code (`parscomp_st.m`). Kooijman (2010) uses `V_H` for other
+  quantities: the volume of water (p. 83) and of an organ (p. 202).
+
 Rows whose category is not clear-cut are listed in `spec/README.md` for
 review.
 

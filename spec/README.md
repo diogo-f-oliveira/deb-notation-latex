@@ -16,13 +16,13 @@ document (the title page is unnumbered, so printed page *n* is PDF page
 | `rules.md` | The notation rules, indices, expressions, signs and dimension symbols, each with its section and page |
 | `symbols.csv` | The rows of the "List of frequently used symbols" (pp. 7–13) in scope: standard model and typified models |
 | `symbols-deferred.csv` | Rows left out: deferred (toxicology, isotopes, population) or not DEB-specific (`general`); same columns plus `scope`; see `docs/symbol-scope.md` |
+| `amp-names.csv` | Names used in the AmP and DEBtool code, each mapped to a symbol where one exists |
 | `thesis-macros.md` | Each macro in `sources/phd_thesis_deb_macros.tex` mapped to a symbol, and those without a match |
 
 A row is a symbol the package must be able to produce, not a command:
 the package aims for a small command set (`docs/symbol-scope.md`).
 
-Still to do (see the Notion task): `amp-names.csv`, from the AmP and
-DEBtool code, and the `amp_name` column of `symbols.csv`.
+Still to do (see the Notion task): review and approval by the author.
 
 ## `symbols.csv` columns
 
@@ -33,9 +33,9 @@ DEBtool code, and the `amp_name` column of `symbols.csv`.
 | `dim` | Dimension as printed, using the dimension symbols of p. 7 (see `rules.md`) |
 | `class` | `c` constant, `v` variable, `f` function, as printed |
 | `meaning` | The interpretation column, as printed |
-| `definition` | The formula after the colon in the interpretation column, if any, in LaTeX |
+| `definition` | The formula after the colon in the interpretation column, if any, in LaTeX. As printed, unless `notes` says it was corrected |
 | `page` | Printed page of the notation document |
-| `amp_name` | Name used in AmP/DEBtool code. Empty until `amp-names.csv` exists |
+| `amp_name` | Name(s) in the AmP/DEBtool code, separated by `;`. In wildcard rows, `*` stands for an index. Empty: no name for this symbol in the files read for `amp-names.csv` |
 | `notes` | Transcription notes and possible inconsistencies, for review |
 
 The list was transcribed from rendered page images, because text
@@ -44,6 +44,42 @@ the order of the document. Nothing was added that the list does not
 print; symbols that are only built from the rules (for example
 `\{\dot{p}_{Xm}\}`) are not rows here and are discussed in
 `thesis-macros.md`.
+
+## `amp-names.csv`
+
+Read on 2026-12-16 from `add-my-pet/DEBtool_M`, commit `3f71022`: the
+core parameters of the typified models, the chemical parameters, the
+compound parameters and the statistics. Names of data sets in
+`mydata` files were not read. DEBtool_M is under the Free Public License
+1.0.0.
+
+| Column | Meaning |
+| --- | --- |
+| `amp_name` | Name in the code |
+| `kind` | `primary`, `other parameter`, `chemical`, `compound` or `statistic` |
+| `models` | Typified models with this core parameter (`all`: every typified model). Only for `primary` |
+| `units`, `label` | As in the code; alternatives separated by a vertical bar. Empty if the code gives none |
+| `match` | `row`: the symbol has its own row. `family`: built from the row in `symbol_id` with other indices. `none`: not in `symbols.csv` |
+| `symbol_id` | `id` in `symbols.csv` |
+| `source`, `notes` | File read, and differences from the notation document |
+
+Names were matched by definition, not spelling. The same name can mean
+different things:
+
+| AmP name | Means | Not |
+| --- | --- | --- |
+| `t_E` | `t_{Em}`, maximum reserve residence time | `t_E`, the mean |
+| `s_H` | `s_H^{bp}`, maturity ratio | `s_H`, rejuvenation stress coefficient |
+| `k_E` (model `ssj`) | shrinking rate of structure | `\dot{k}_E`, specific-energy conductance |
+| `h_a` | `\ddot{h}_a`, Weibull ageing acceleration | `\dot{h}_a`, for unicellulars |
+| `E_m`, `F_m` | `[E_m]`, `\{\dot{F}_m\}` | `E_m`, `\dot{F}_m` |
+
+Core parameters of typified models without their own row in the list:
+
+- `E_Rj` (`hep`, `hax`) is `[E_R^j]`, the reproduction buffer density at
+  a life-history event.
+- `k_E` (`ssj`) is a rate (`1/d`), written `\dot{k}_E`.
+- `s_j` (`hex`) is written as it is.
 
 ## Points for review
 
@@ -67,9 +103,10 @@ print; symbols that are only built from the rules (for example
    unicellular/division rows (`\dot{h}_a`, `\dot{k}_E`, `l_d`, `L_d`,
    `V_d`, `t_d`, `t_D`).
 2. **Rows flagged in `notes`.** Places where the list seems to disagree
-   with the rules or with itself (for example `E_p` where `E_H^p` is
-   expected). Per `AGENTS.md`, these are settled with Kooijman (2010),
-   not by guessing. `j_\ast` without an added dot is settled: the
+   with the rules or with itself. Per `AGENTS.md`, these are settled with
+   Kooijman (2010), not by guessing. Settled: the `E_p` printed in the
+   definition of `U_H^p` is a typo for `E_H^p` (book p. 66), corrected in
+   `symbols.csv`. `j_\ast` without an added dot is settled: the
    letter's own dot is the rate dot (`docs/symbol-scope.md`).
 3. **Duplicated symbols.** `x` (two meanings) and `\overline{\mu}_\ast`
    (chemical potential and molar Gibbs energy) appear twice in the list.
