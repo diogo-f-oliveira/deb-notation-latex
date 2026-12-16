@@ -270,8 +270,10 @@ understand.
    (recommended), or a package-specific expander. This also decides
    whether user-facing commands avoid optional arguments and
    `\NewDocumentCommand`.
-4. Options: keep `shortnames`, `chem`, `units` and typography switches as
-   in the kickoff plan, or ship one fixed set.
+4. Options: keep `chem`, `units` and typography switches as in the
+   kickoff plan, or ship one fixed set. `shortnames` is dropped (decided
+   by the author, 2026-12-16): the small command set in
+   `docs/command-set-sketch.md` replaces it.
 5. Picker for a trimmed file: now, later, or not at all.
 6. Minimum TeX Live: 2022, to match Editorial Manager.
 7. Journals not yet read: Proceedings of the Royal Society B, The
