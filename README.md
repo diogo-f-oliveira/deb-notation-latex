@@ -24,14 +24,16 @@ Some journals ask authors to remove personal macros before submitting
 [`de-macro`](https://ctan.org/pkg/de-macro), which replaces macros with
 their definitions:
 
-1. Load the macros from `debtheory-private.sty` instead of the usual
-   package: `\usepackage{debtheory-private}`.
-2. Run `de-macro paper` (needs Python).
-3. Submit `paper-clean.tex`. It has every DEB command expanded, and the
-   `\usepackage{debtheory-private}` line removed.
+1. Copy `debtheory.sty` and name the copy `debtheory-private.sty`.
+2. In your manuscript, change `\usepackage{debtheory}` to
+   `\usepackage{debtheory-private}`, and add `\usepackage{amsmath}` if it
+   is not there yet.
+3. Run `de-macro paper` (needs Python).
+4. Submit `paper-clean.tex`. Every DEB command is replaced by plain LaTeX,
+   and the `\usepackage{debtheory-private}` line is gone.
 
-`de-macro` reads only `\newcommand`-style definitions without optional
-arguments, which is why `debtheory-private.sty` is a separate file.
+The name matters: `de-macro` replaces only commands from files ending in
+`-private.sty` and leaves all other packages alone.
 
 ## License
 

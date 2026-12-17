@@ -24,9 +24,11 @@ Read them before starting work.
 - The package ships two outputs generated from one source: `debtheory.sty`
   and a copy-in `debtheory-macros.tex` (`docs/format-decision.md`). Never
   edit a generated file by hand.
-- How the outputs are generated (docstrip, the `.sty` loading the `.tex`,
-  or a script) is still open. Ask before choosing; the layout below changes
-  with that choice.
+- A texlua script, `generate.lua`, writes both outputs and the manual's
+  symbol table from `spec/commands.csv`, one row per command. To add,
+  rename or change a command, edit that file. `build.lua` runs the script.
+- Define commands with plain `\newcommand` and mandatory arguments only, so
+  `de-macro` can expand them. No package options for now.
 - Each output must work as a single file placed next to the main `.tex`,
   with no subfolders.
 
@@ -36,7 +38,10 @@ debtheory/
   README.md            install, quick start, license
   debtheory.sty        the package (generated)
   debtheory-macros.tex copy-in macros (generated)
-  doc/debtheory-doc.tex   manual, symbol table from the registry
+  generate.lua         writes the generated files
+  spec/                symbol spec; commands.csv is the command table
+  docs/                decisions
+  doc/debtheory-doc.tex   manual, symbol table generated from spec/
   tests/               small .tex files, one per feature or option
   sources/             notation PDF, thesis macros (git-ignored)
   build.lua            l3build config (tests + CTAN zip)

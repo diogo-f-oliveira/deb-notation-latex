@@ -3,8 +3,8 @@
 Pages read on 2026-12-13.
 
 **Format chosen by the author (2026-12-13): both.** A `.sty` package and a
-copy-in `.tex` file, generated from one source. How to generate them is
-still open; see [Generating both from one source](#generating-both-from-one-source).
+copy-in `.tex` file, generated from one source by a script (decided
+2026-12-17); see [Generating both from one source](#generating-both-from-one-source).
 
 The journals read split into three groups. Elsevier, Wiley and arXiv
 accept an uploaded `.sty`. PLOS asks for one `.tex` file after acceptance.
@@ -186,70 +186,86 @@ My reading of the pages above, not quotes.
 
 ## Generating both from one source
 
-Yes, this is possible, and LaTeX has a standard tool for it.
+**Decided by the author (2026-12-17): a generator script.** The commands
+live in one table, `spec/commands.csv`, with one row per command. A texlua
+script, `generate.lua`, reads it and writes:
 
-**docstrip (recommended).** One `.dtx` source holds the code once. Lines
-are tagged with guards, such as `%<sty>` and `%<tex>`, and a `.ins` file
-tells docstrip which guards go into which output file. l3build runs the
-`.ins` file before every test and builds the CTAN zip from the `.dtx`, so
-both outputs are rebuilt and tested on every change. This is how most CTAN
-packages, including the LaTeX kernel, are built.
+- `debtheory.sty`: package header and all commands.
+- `debtheory-macros.tex`: the same commands, ready to paste into a
+  preamble or place beside the main file.
+- the symbol table of the manual. Meanings and dimensions are looked up in
+  `spec/symbols.csv` where the command has a row there.
 
-- `debtheory.sty`: package header, option handling, all symbols.
-- `debtheory-macros.tex`: the same symbol definitions with fixed choices
-  and no option code, ready to paste into a preamble or place beside the
-  main file.
-- Option variants of the copy-in file, if wanted (for example with
-  short names), are more docstrip outputs from the same source.
+`build.lua` runs the script, so l3build always tests freshly written
+files. texlua ships with TeX Live, so nothing else needs installing.
 
-Cost: the kickoff plan said to use a plain `.sty` first and move to `.dtx`/`.ins`
-only before a CTAN upload. Generating two outputs means starting with the
-`.dtx` now.
+Three methods were tried on 2026-12-17 with TeX Live 2026 on Windows,
+using three commands (`\pAm`, `\pdot`, `\nM`):
 
-**Other ways, for comparison:**
+| | docstrip (`.dtx` + `.ins`) | `.sty` loads the `.tex` | Script |
+| --- | --- | --- | --- |
+| l3build test, four engines | Pass | Pass | Pass |
+| `.sty` works as a single file | Yes | No: "File not found" | Yes |
+| Definition and manual entry | Two places in one file | Two places | One row |
+| Meaning and dimension | Retyped | Retyped | Looked up in `symbols.csv` |
+| `l3build ctan` | Works | Works | Works |
+| To learn or maintain | The `.dtx` format | Almost nothing | A script of about 40 lines |
 
-| Approach | How | Trade-off |
-| --- | --- | --- |
-| docstrip | `.dtx` + `.ins`, guards per output | Standard, supported by l3build; the `.dtx` format takes some learning |
-| One from the other | `debtheory.sty` handles options and loads `debtheory-macros.tex` | Simplest; but `.sty` users must upload two files |
-| Generator script | `spec/symbols.csv` → a Lua script (texlua ships with TeX Live) writes both files | Fully flexible; a custom tool to maintain |
+Why the script:
+
+- Command names are open until external feedback. Renaming a command is
+  one edit, and the manual follows.
+- This document first recommended docstrip, before `shortnames` was
+  dropped and the set shrank to 31 commands. docstrip is good at
+  switching blocks of code per option; with one fixed set there is little
+  to switch, and it cannot build the manual's table from the definitions.
+
+Cost: the script is our own tool, not a LaTeX standard. The files it
+writes are ordinary LaTeX, so they stay usable without it.
 
 ## Expanding the macros for journals that forbid them
 
 For Nature Communications and any journal with the same rule, authors
-replace every DEB command with its definition before submitting. The
-README will document this in a how-to section.
+replace every DEB command with its definition before submitting.
 
-**`de-macro`.** TeX Live ships [`de-macro`](https://ctan.org/pkg/de-macro),
-a Python script. Per its README (`texmf-dist/doc/support/de-macro`), it
-reads macros from a file named `<name>-private.sty` loaded with
-`\usepackage`, understands only `\newcommand`, `\renewcommand`,
-`\newenvironment` and `\renewenvironment`, and writes
-`<file>-clean.tex`.
+**Decided by the author (2026-12-17): use `de-macro`, explained in the
+README. No extra file is generated.**
 
-Tested on 2026-12-13 with TeX Live 2026 on Windows:
+TeX Live ships [`de-macro`](https://ctan.org/pkg/de-macro), a Python
+script that writes a copy of the manuscript, `<file>-clean.tex`, with the
+commands replaced by plain LaTeX. Two facts from its README
+(`texmf-dist/doc/support/de-macro`) matter here:
 
-- Plain and nested macros expand correctly: `\pAm = \pM + \kap{R}`, with
-  `\pM` defined through `\debrate`, became
-  `\{\dot{p}_{Am}\} = [\dot{p}_M] + \kappa_{R}`. The `\usepackage` line
-  was removed.
-- A command with an optional argument (`\newcommand{\kap}[1][]{...}`)
-  stopped the run with "Command body missing: kap".
-- It prints Python syntax warnings but works.
+- It expands only macros read from a file named `<name>-private.sty`. The
+  name is how the author tells it which macros to remove; all other
+  packages, such as `amsmath`, are left alone.
+- It understands only `\newcommand`, `\renewcommand`, `\newenvironment`
+  and `\renewenvironment`.
 
-**A package-specific version.** Two ways to give users this:
+Steps for the README:
 
-| Approach | What it is | When it is enough |
-| --- | --- | --- |
-| Generated `debtheory-private.sty` + `de-macro` | One more generated output: every command as a plain `\newcommand` with mandatory arguments only | When no user-facing command needs an optional argument or `\NewDocumentCommand` features |
-| Own expander, for example `debtheory-expand` in texlua | A script that reads the registry and rewrites a manuscript | When commands need optional arguments, starred forms or option-dependent output; needs no Python, since texlua ships with TeX Live |
+1. Copy `debtheory.sty` and name the copy `debtheory-private.sty`.
+2. In the manuscript, load `debtheory-private` instead of `debtheory`,
+   and load `amsmath` in the manuscript itself. `de-macro` removes the
+   `debtheory-private` line, and `\boldsymbol` needs `amsmath`.
+3. Run `de-macro` on the manuscript and submit the `-clean.tex` file.
 
-My recommendation: start with the generated `debtheory-private.sty` and
-`de-macro`, and design the user-facing commands with mandatory arguments
-only, so `de-macro` can handle them. Build an own expander only if a
-command needs what `de-macro` cannot read. This also bears on the kickoff
-plan's rule to use `\NewDocumentCommand`, which `de-macro` does not
-understand.
+Consequence: **user-facing commands are plain `\newcommand` with mandatory
+arguments only**, not `\NewDocumentCommand` as the kickoff plan said. An
+own expander is needed only if a command must break this rule.
+
+Tested with TeX Live 2026 on Windows:
+
+- 2026-12-13: plain and nested macros expand correctly: `\pAm = \pM +
+  \kap{R}`, with `\pM` defined through `\debrate`, became
+  `\{\dot{p}_{Am}\} = [\dot{p}_M] + \kappa_{R}`. A command with an
+  optional argument (`\newcommand{\kap}[1][]{...}`) stopped the run with
+  "Command body missing: kap". It prints Python syntax warnings but works.
+- 2026-12-17: the renamed copy of a trial `debtheory.sty` expands
+  correctly, and the cleaned file compiles to the same text. Without step
+  1 (the package under its normal name, or the commands pasted into the
+  preamble), nothing is expanded. Without `amsmath` in the manuscript, the
+  cleaned file does not compile.
 
 ## Questions from the kickoff plan
 
@@ -257,25 +273,24 @@ understand.
 | --- | --- |
 | Which journals, and what do their guides say about custom packages and `\input`? | See the summary table. Elsevier, Wiley and arXiv accept an uploaded `.sty`; PLOS wants one `.tex`; Nature Communications wants no personal macros. Three journals not read. |
 | Do arXiv and the main submission systems accept a local `.sty`? | arXiv and Elsevier: yes. Wiley: it asks for associated packages after acceptance. PLOS, OUP, Frontiers, PeerJ: silent. Nature Communications: asks to avoid nonstandard packages. |
-| Do users need options (short names, chemistry, units)? | No external source answers this. The thesis macros need `mhchem` and `xspace` for the chemical shorthands, `siunitx` for `\Cmol`, and `bm` for bold Greek, and use short names such as `\p` and `\EG` that the kickoff plan expected to collide. Options keep those off for users who want symbols only. Your call. |
+| Do users need options (short names, chemistry, units)? | Not for now (decided 2026-12-17): the agreed command set has no chemistry or unit commands, and `shortnames` is dropped. |
 | Should users be able to take only the symbols they use (a picker)? | No source read addresses it. It would be another generated output. Your call. |
+
+## Decisions (2026-12-17)
+
+1. **Generation method:** a generator script reading `spec/commands.csv`.
+2. **Copy-in variants:** one fixed `debtheory-macros.tex`.
+3. **Macro expansion:** `de-macro` with a renamed copy of the `.sty`,
+   explained in the README; commands take mandatory arguments only.
+4. **Options:** none for now. `chem`, `units` and typography switches from
+   the kickoff plan can be added later. `shortnames` is dropped (decided
+   2026-12-16): the small command set in `docs/command-set-sketch.md`
+   replaces it.
 
 ## Open choices for the author
 
-1. Generation method: docstrip from the start (recommended), the `.sty`
-   loading the `.tex`, or a generator script.
-2. Copy-in variants: one fixed `debtheory-macros.tex`, or one per option
-   set (for example with and without short names).
-3. Macro expansion: a generated `debtheory-private.sty` for `de-macro`
-   (recommended), or a package-specific expander. This also decides
-   whether user-facing commands avoid optional arguments and
-   `\NewDocumentCommand`.
-4. Options: keep `chem`, `units` and typography switches as in the
-   kickoff plan, or ship one fixed set. `shortnames` is dropped (decided
-   by the author, 2026-12-16): the small command set in
-   `docs/command-set-sketch.md` replaces it.
-5. Picker for a trimmed file: now, later, or not at all.
-6. Minimum TeX Live: 2022, to match Editorial Manager.
-7. Journals not yet read: Proceedings of the Royal Society B, The
+1. Picker for a trimmed file: now, later, or not at all.
+2. Minimum TeX Live: 2022, to match Editorial Manager. Not tested yet.
+3. Journals not yet read: Proceedings of the Royal Society B, The
    American Naturalist, Marine Ecology Progress Series. They need a manual
    check in a normal browser, as do the PLOS and Wiley template zips.
