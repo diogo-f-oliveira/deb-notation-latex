@@ -21,13 +21,17 @@ What this means for the spec:
 **For now: the standard DEB model and its typified models.** Symbols
 for toxicology, isotopes and populations are left out of this version
 and may come in a later one. General maths and statistics symbols and
-diffusivity are left out because they are not DEB-specific.
+diffusivity are left out because they are not DEB-specific. Fourteen
+rarely used symbols are left out too (decided 2026-12-17).
 
 - `spec/symbols.csv` holds the symbols in scope.
 - `spec/symbols-deferred.csv` keeps the rows left out, with a `scope`
   column, so they need not be transcribed again:
   - `toxicology`, `isotopes`, `population`: deferred, may come back in a
     later version;
+  - `rare`: rarely used; hazard rate for clutches, substrate binding and
+    handling, the symbols for unicellulars and cell division, and the
+    volume-specific maxima `[\dot{J}_{XAm}]` and `[\dot{p}_{Am}]`;
   - `general`: not DEB-specific (`B_x(a,b)`, `\Gamma(x)`, `\theta`,
     `\phi_{\underline{x}}`, `\Phi_{\underline{x}}`, `\dot{D}`); out of
     scope.
@@ -45,9 +49,6 @@ Two symbols are in scope although the notation list has no row for them
 - `V_H = U_H/(1-\kappa)`, a scaled maturity (dimension `tL^2`). Its source
   is the AmP code (`parscomp_st.m`). Kooijman (2010) uses `V_H` for other
   quantities: the volume of water (p. 83) and of an organ (p. 202).
-
-Rows whose category is not clear-cut are listed in `spec/README.md` for
-review.
 
 ## The dot on `j`
 

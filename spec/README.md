@@ -1,7 +1,7 @@
 # Symbol spec (milestone 1)
 
 A reviewed list of the notation rules and symbols, written before any
-package code. Status: **draft, not yet reviewed by the author.**
+package code. Status: **approved by the author on 2026-12-17.**
 
 Source: `sources/DEB_notation.pdf`, "Notation of Dynamic Energy Budget
 theory for metabolic organisation" (Kooijman), dated 2025/02/14 on its
@@ -15,14 +15,16 @@ document (the title page is unnumbered, so printed page *n* is PDF page
 | --- | --- |
 | `rules.md` | The notation rules, indices, expressions, signs and dimension symbols, each with its section and page |
 | `symbols.csv` | The rows of the "List of frequently used symbols" (pp. 7–13) in scope: standard model and typified models |
-| `symbols-deferred.csv` | Rows left out: deferred (toxicology, isotopes, population) or not DEB-specific (`general`); same columns plus `scope`; see `docs/symbol-scope.md` |
+| `symbols-deferred.csv` | Rows left out: deferred (toxicology, isotopes, population), rarely used (`rare`) or not DEB-specific (`general`); same columns plus `scope`; see `docs/symbol-scope.md` |
 | `amp-names.csv` | Names used in the AmP and DEBtool code, each mapped to a symbol where one exists |
 | `thesis-macros.md` | Each macro in `sources/phd_thesis_deb_macros.tex` mapped to a symbol, and those without a match |
 
 A row is a symbol the package must be able to produce, not a command:
 the package aims for a small command set (`docs/symbol-scope.md`).
 
-Still to do (see the Notion task): review and approval by the author.
+Some rows are still specific or rarely used. The author accepts this:
+most are short to type or covered by a family command, and the filtering
+happens in the command set (`docs/command-set-sketch.md`), not here.
 
 ## `symbols.csv` columns
 
@@ -81,12 +83,12 @@ Core parameters of typified models without their own row in the list:
 - `k_E` (`ssj`) is a rate (`1/d`), written `\dot{k}_E`.
 - `s_j` (`hex`) is written as it is.
 
-## Points for review
+## Decisions and open points
 
 1. **Scope (decided, `docs/symbol-scope.md`).** Standard and typified
-   models now; toxicology, isotopes and population deferred; general
-   maths and statistics symbols and diffusivity out. Rows moved
-   to `symbols-deferred.csv`:
+   models now; toxicology, isotopes and population deferred; rarely
+   used symbols, general maths and statistics symbols and diffusivity
+   out. Rows moved to `symbols-deferred.csv`:
    - toxicology: `\dot{b}_\dagger`, `\dot{B}_\dagger^{\ast_1\ast_2}`,
      `B_\ast^{\ast_1\ast_2}`, the `c_*` concentrations, `i_Q`,
      `\dot{k}_e`, `[M_Q^0]`, the partition coefficients `P_*`, `q(c,t)`,
@@ -96,12 +98,12 @@ Core parameters of typified models without their own row in the list:
    - population: `N`, `\dot{r}_N`, `\dot{r}_N^m`, and the chemostat rows
      `\dot{h}_m` and `X_r`;
    - general, not DEB-specific (out of scope): `B_x(a,b)`, `\Gamma(x)`,
-     `\theta`, `\phi`, `\Phi`, `\dot{D}` (diffusivity).
-
-   Kept but borderline, for review: `\dot{h}_N` (hazard rate for
-   clutches); `\rho`, `\rho_h` (substrate binding and handling); and the
-   unicellular/division rows (`\dot{h}_a`, `\dot{k}_E`, `l_d`, `L_d`,
-   `V_d`, `t_d`, `t_D`).
+     `\theta`, `\phi`, `\Phi`, `\dot{D}` (diffusivity);
+   - rarely used: `\dot{h}_N` (hazard rate for clutches); `\rho`,
+     `\rho_h`, `t_h`, `\tau_h` (substrate binding and handling); the
+     unicellular/division rows (`\dot{h}_a`, `\dot{k}_E`, `l_d`, `L_d`,
+     `V_d`, `t_d`, `t_D`); and the volume-specific maxima
+     `[\dot{J}_{XAm}]` and `[\dot{p}_{Am}]`, defined with `L_d`.
 2. **Rows flagged in `notes`.** Places where the list seems to disagree
    with the rules or with itself. Per `AGENTS.md`, these are settled with
    Kooijman (2010), not by guessing. Settled: the `E_p` printed in the
