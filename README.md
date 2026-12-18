@@ -1,6 +1,6 @@
-# debtheory
+# debtheory: LaTeX commands for Dynamic Energy Budget notation
 
-LaTeX commands for Dynamic Energy Budget (DEB) notation, following
+Short commands for the symbols of Dynamic Energy Budget (DEB) theory, following
 [Kooijman's notation rules](https://www.bio.vu.nl/thb/deb/deblab/bib/Kooy2010_n.pdf)
 (version of 2025/02/14).
 

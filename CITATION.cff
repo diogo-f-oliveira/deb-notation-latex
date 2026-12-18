@@ -8,6 +8,7 @@ abstract: >-
 authors:
   - family-names: Oliveira
     given-names: "Diogo F."
+    orcid: "https://orcid.org/0000-0002-2675-8077"
 version: 0.1.0
 date-released: 2026-12-18
 license: LPPL-1.3c
