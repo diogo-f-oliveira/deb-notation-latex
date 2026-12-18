@@ -19,7 +19,6 @@ document (the title page is unnumbered, so printed page *n* is PDF page
 | `symbols.csv` | The rows of the "List of frequently used symbols" (pp. 7–13) in scope: standard model and typified models |
 | `symbols-deferred.csv` | Rows left out: deferred (toxicology, isotopes, population), rarely used (`rare`) or not DEB-specific (`general`); same columns plus `scope`; see `docs/symbol-scope.md` |
 | `amp-names.csv` | Names used in the AmP and DEBtool code, each mapped to a symbol where one exists |
-| `thesis-macros.md` | Each macro in `sources/phd_thesis_deb_macros.tex` mapped to a symbol, and those without a match |
 
 A row is a symbol the package must be able to produce, not a command:
 the package aims for a small command set (`docs/symbol-scope.md`).
@@ -47,7 +46,7 @@ extraction from the PDF loses dots, bars and Greek letters. Rows are in
 the order of the document. Nothing was added that the list does not
 print; symbols that are only built from the rules (for example
 `\{\dot{p}_{Xm}\}`) are not rows here and are discussed in
-`thesis-macros.md`.
+`docs/command-set-sketch.md`.
 
 ## `commands.csv`
 

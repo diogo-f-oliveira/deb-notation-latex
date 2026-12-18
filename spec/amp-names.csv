@@ -105,7 +105,7 @@
 "y_X_P","compound","","mol/mol","yield of food on faeces","family","y_star12","lib/pet/parscomp_st.m",""
 "y_E_X","compound","","mol/mol","yield of reserve on food","family","y_star12","lib/pet/parscomp_st.m",""
 "y_X_E","compound","","mol/mol","yield of food on reserve","family","y_star12","lib/pet/parscomp_st.m",""
-"p_Xm","compound","","J/d.cm^2","{p_Xm}, max spec feeding power","family","p_star","lib/pet/parscomp_st.m","No row in the list: follows from the rules (see thesis-macros.md)."
+"p_Xm","compound","","J/d.cm^2","{p_Xm}, max spec feeding power","family","p_star","lib/pet/parscomp_st.m","No row in the list: follows from the rules (see docs/command-set-sketch.md)."
 "J_X_Am","compound","","mol/d.cm^2","{J_XAm}, max surface-spec feeding flux","row","surf_J_XAm","lib/pet/parscomp_st.m",""
 "y_P_E","compound","","mol/mol","yield of faeces on reserve","family","y_star12","lib/pet/parscomp_st.m",""
 "eta_XA","compound","","mol/J","mass-power couplers for food on assimilation","family","eta_star12","lib/pet/parscomp_st.m",""

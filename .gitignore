@@ -1,5 +1,5 @@
 ## Project-specific
-# Source documents (notation PDF, thesis macros): kept local only
+# Source documents: kept local only
 sources/
 # l3build output
 build/

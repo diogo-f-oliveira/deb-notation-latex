@@ -11,57 +11,55 @@ write, not one per symbol.
   LaTeX, combined with these commands where useful, for example
   `[\pdot{S}]`.
 - No single-letter command names.
-- `\kJ` becomes `\kdot{J}`. `\kJ` is also the `siunitx` name for
-  kilojoule, and `\dot{k}` is used with other subscripts too.
+- `\dot{k}_J` is written `\kdot{J}`, not `\kJ`. `\kJ` is the `siunitx`
+  name for kilojoule, and `\dot{k}` is used with other subscripts too.
 - Brackets are plain `[ ]` and `\{ \}`, not `\left[ \right]`. The author
   left this choice to the agent. `\left` and `\right` add unwanted space
   next to the symbol and can change the bracket size; plain brackets
   match the notation document.
 - Matrices and vectors are bold italic (`\boldsymbol`), as in the
-  notation document. The thesis uses upright `\mathbf` for `\nM` and
-  `\nO`.
+  notation document.
 - This set replaces the `shortnames` option of the kickoff plan.
 
 ## The set: 31 commands
 
-"Thesis" gives the name in `sources/phd_thesis_deb_macros.tex`.
-
 ### Fixed symbols (11)
 
-| Command | Output | Thesis |
-| --- | --- | --- |
-| `\pAm` | `\{\dot{p}_{Am}\}` | same |
-| `\pXm` | `\{\dot{p}_{Xm}\}` | same |
-| `\pM` | `[\dot{p}_M]` | same |
-| `\pT` | `\{\dot{p}_T\}` | |
-| `\EG` | `[E_G]` | same |
-| `\Em` | `[E_m]` | |
-| `\Fm` | `\{\dot{F}_m\}` | |
-| `\vc` (provisional) | `\dot{v}` | |
-| `\ha` | `\ddot{h}_a` | same |
-| `\rB` | `\dot{r}_B` | same |
-| `\Linf` | `L_\infty` | same |
+| Command | Output |
+| --- | --- |
+| `\pAm` | `\{\dot{p}_{Am}\}` |
+| `\pXm` | `\{\dot{p}_{Xm}\}` |
+| `\pM` | `[\dot{p}_M]` |
+| `\pT` | `\{\dot{p}_T\}` |
+| `\EG` | `[E_G]` |
+| `\Em` | `[E_m]` |
+| `\Fm` | `\{\dot{F}_m\}` |
+| `\vc` (provisional) | `\dot{v}` |
+| `\ha` | `\ddot{h}_a` |
+| `\rB` | `\dot{r}_B` |
+| `\Linf` | `L_\infty` |
 
 `\{\dot{p}_{Xm}\}` is not in the notation document's symbol list. It
 follows from its rules: process `X`, index `m` for maximum, braces for
-"per surface area" (`spec/thesis-macros.md`).
+"per surface area" (pp. 2, 4). The list has the molar form
+`\{\dot{J}_{XAm}\}`.
 
 ### Families with an index (12)
 
-| Command | Output | Example | Thesis |
-| --- | --- | --- | --- |
-| `\pdot{#1}` | `\dot{p}_{#1}` | `\pdot{A}` | `\p` |
-| `\Jdot{#1}` | `\dot{J}_{#1}` | `\Jdot{EA}` | |
-| `\kdot{#1}` | `\dot{k}_{#1}` | `\kdot{J}`, `\kdot{M}` | `\kJ` |
-| `\mubar{#1}` | `\overline{\mu}_{#1}` | `\mubar{E}` | `\mub`, `\muX` |
-| `\kap{#1}` | `\kappa_{#1}` | `\kap{X}`, `\kap{R}` | same |
-| `\matlvl{#1}` | `E_H^{#1}` | `\matlvl{b}` | `\matlevel` |
-| `\vmatlvl{#1}` | `v_H^{#1}` | `\vmatlvl{b}` | `\vhb` |
-| `\umatlvl{#1}` | `u_H^{#1}` | `\umatlvl{b}` | |
-| `\Umatlvl{#1}` | `U_H^{#1}` | `\Umatlvl{b}` | |
-| `\Vmatlvl{#1}` (provisional) | `V_H^{#1}` | `\Vmatlvl{b}` | |
-| `\matratio{#1}` | `s_H^{#1}` | `\matratio{bp}` | |
-| `\repbufdens{#1}` | `[E_R^{#1}]` | `\repbufdens{j}` | |
+| Command | Output | Example |
+| --- | --- | --- |
+| `\pdot{#1}` | `\dot{p}_{#1}` | `\pdot{A}` |
+| `\Jdot{#1}` | `\dot{J}_{#1}` | `\Jdot{EA}` |
+| `\kdot{#1}` | `\dot{k}_{#1}` | `\kdot{J}`, `\kdot{M}` |
+| `\mubar{#1}` | `\overline{\mu}_{#1}` | `\mubar{E}` |
+| `\kap{#1}` | `\kappa_{#1}` | `\kap{X}`, `\kap{R}` |
+| `\matlvl{#1}` | `E_H^{#1}` | `\matlvl{b}` |
+| `\vmatlvl{#1}` | `v_H^{#1}` | `\vmatlvl{b}` |
+| `\umatlvl{#1}` | `u_H^{#1}` | `\umatlvl{b}` |
+| `\Umatlvl{#1}` | `U_H^{#1}` | `\Umatlvl{b}` |
+| `\Vmatlvl{#1}` (provisional) | `V_H^{#1}` | `\Vmatlvl{b}` |
+| `\matratio{#1}` | `s_H^{#1}` | `\matratio{bp}` |
+| `\repbufdens{#1}` | `[E_R^{#1}]` | `\repbufdens{j}` |
 
 - `v_H`, `u_H` and `U_H` are the symbols the notation document calls
   "scaled maturity" (p. 11). `V_H` is a fourth one, from the AmP code. The author
@@ -77,12 +75,16 @@ follows from its rules: process `X`, index `m` for maximum, braces for
 
 ### Matrices and vectors (8)
 
-| Minerals | Output | Organic compounds | Output | Thesis |
-| --- | --- | --- | --- | --- |
-| `\nM` | `\boldsymbol{n}_{\mathcal{M}}` | `\nO` | `\boldsymbol{n}_{\mathcal{O}}` | same |
-| `\etaM` | `\boldsymbol{\eta}_{\mathcal{M}}` | `\etaO` | `\boldsymbol{\eta}_{\mathcal{O}}` | same |
-| `\JM` | `\dot{\boldsymbol{J}}_{\mathcal{M}}` | `\JO` | `\dot{\boldsymbol{J}}_{\mathcal{O}}` | |
-| `\muM` | `\overline{\boldsymbol{\mu}}_{\mathcal{M}}` | `\muO` | `\overline{\boldsymbol{\mu}}_{\mathcal{O}}` | |
+| Minerals | Output | Organic compounds | Output |
+| --- | --- | --- | --- |
+| `\nM` | `\boldsymbol{n}_{\mathcal{M}}` | `\nO` | `\boldsymbol{n}_{\mathcal{O}}` |
+| `\etaM` | `\boldsymbol{\eta}_{\mathcal{M}}` | `\etaO` | `\boldsymbol{\eta}_{\mathcal{O}}` |
+| `\JM` | `\dot{\boldsymbol{J}}_{\mathcal{M}}` | `\JO` | `\dot{\boldsymbol{J}}_{\mathcal{O}}` |
+| `\muM` | `\overline{\boldsymbol{\mu}}_{\mathcal{M}}` | `\muO` | `\overline{\boldsymbol{\mu}}_{\mathcal{O}}` |
+
+`\etaM` and `\etaO` are not in the symbol list. They follow from its
+matrix `\boldsymbol{\eta}` (p. 12) and the indices for minerals and organic
+compounds (p. 4).
 
 With these, the mass balance on p. 13 is
 `\boldsymbol{0} = \nM\JM + \nO\JO`.
@@ -96,7 +98,7 @@ already shortened to `lvl` (decided by the author, 2026-12-18).
 | Current | Shorter |
 | --- | --- |
 | `\pdot`, `\Jdot`, `\kdot` | `\pd`, `\Jd`, `\kd` |
-| `\mubar` | `\mub` (the thesis name) |
+| `\mubar` | `\mub` |
 | `\repbufdens` | `\repdens` |
 
 Also to decide: whether `\Vmatlvl` is needed, and the names of

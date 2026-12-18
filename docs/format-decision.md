@@ -164,7 +164,7 @@ My reading of the pages above, not quotes.
    Manager runs TeX Live 2022.
 2. **Folders:** Editorial Manager rejects subfolders. A `.sty` or a
    separate `.tex` file both work as long as they sit in the same folder
-   as the main `.tex`. A path such as the thesis's
+   as the main `.tex`. A path such as
    `\input{config/macros/deb}` would fail there.
 3. **PLOS:** one `.tex` file after acceptance. The copy-in file pasted
    into the preamble meets this; `\input{debtheory-macros}` would not.

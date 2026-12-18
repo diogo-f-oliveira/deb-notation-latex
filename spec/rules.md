@@ -184,9 +184,7 @@ My reading, for discussion; not a recorded decision.
    brackets, braces, angles, bold and underscore are part of the symbol,
    so each package command should produce the full decorated form.
 2. The wildcard (`\ast`) rows describe families. Commands for families
-   would take the index as an argument, as the thesis macros `\p` and
-   `\kap` already do.
+   would take the index as an argument.
 3. The document sets indices in math italic (`E_H`, `\dot{p}_{Am}`),
    and uses calligraphic `\mathcal{M}` and `\mathcal{O}`. Word-like
-   upright indices in the thesis (`\mathrm{entry}`, `\mathrm{lit}`) do
-   not come from the document.
+   upright indices, such as `\mathrm{lit}`, do not come from the document.
