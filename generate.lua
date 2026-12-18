@@ -7,9 +7,9 @@
 --   doc/debtheory-table.tex  the rows of the manual's symbol table
 -- The columns of spec/commands.csv are explained in spec/README.md.
 
--- Change both for a release.
+-- Change both for a release, here and in CITATION.cff.
 local version = "v0.1.0"
-local date = "2026/12/17"
+local date = "2026/12/18"
 
 local commands_file = "spec/commands.csv"
 local symbols_file = "spec/symbols.csv"

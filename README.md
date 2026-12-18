@@ -4,8 +4,8 @@ LaTeX commands for Dynamic Energy Budget (DEB) notation, following
 [Kooijman's notation rules](https://www.bio.vu.nl/thb/deb/deblab/bib/Kooy2010_n.pdf)
 (version of 2025/02/14).
 
-**Status:** first version, not yet released. Command names may still change
-before version 1.0.
+**Status:** version 0.1.0, the first release, published for feedback. Command
+names may still change before version 1.0.
 
 ## Install
 

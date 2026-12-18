@@ -37,6 +37,7 @@ debtheory/
   AGENTS.md            shared rules for AI agents
   README.md            install, quick start, license
   CONTRIBUTING.md      how to change a command and run the tests
+  CITATION.cff         citation data, read by GitHub and Zenodo
   debtheory.sty        the package (generated)
   debtheory-macros.tex copy-in macros (generated)
   generate.lua         writes the generated files
