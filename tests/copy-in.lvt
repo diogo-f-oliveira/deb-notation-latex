@@ -1,0 +1,9 @@
+% Loads the copy-in file debtheory-macros.tex and uses every command.
+\input{regression-test}
+\documentclass{article}
+\input{debtheory-macros}
+\input{debtheory-rows}
+\begin{document}
+\START
+\input{debtheory-table}
+\END

@@ -1,0 +1,37 @@
+name: Tests and manual
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    # Full, current TeX Live, with Python for de-macro
+    container: texlive/texlive:latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check that the generated files are up to date
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          texlua generate.lua
+          git diff --exit-code
+
+      - name: Run the tests on four engines
+        run: l3build check --show-log-on-error
+
+      - name: Check each output as a single file, and de-macro
+        run: texlua tests/standalone.lua
+
+      - name: Build the manual
+        run: l3build doc
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: manual
+          path: doc/debtheory-doc.pdf

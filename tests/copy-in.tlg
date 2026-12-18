@@ -1,0 +1,38 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+(debtheory-table.tex
+== Fixed symbols ==
+\pAm: macro:->\{\dot {p}_{Am}\}
+\pXm: macro:->\{\dot {p}_{Xm}\}
+\pM: macro:->[\dot {p}_M]
+\pT: macro:->\{\dot {p}_T\}
+\EG: macro:->[E_G]
+\Em: macro:->[E_m]
+\Fm: macro:->\{\dot {F}_m\}
+\vc: macro:->\dot {v}
+\ha: macro:->\ddot {h}_a
+\rB: macro:->\dot {r}_B
+\Linf: macro:->L_\infty 
+== Families with an index ==
+\pdot: \long macro:#1->\dot {p}_{#1}
+\Jdot: \long macro:#1->\dot {J}_{#1}
+\kdot: \long macro:#1->\dot {k}_{#1}
+\mubar: \long macro:#1->\overline {\mu }_{#1}
+\kap: \long macro:#1->\kappa _{#1}
+\matlevel: \long macro:#1->E_H^{#1}
+\vmatlevel: \long macro:#1->v_H^{#1}
+\umatlevel: \long macro:#1->u_H^{#1}
+\Umatlevel: \long macro:#1->U_H^{#1}
+\Vmatlevel: \long macro:#1->V_H^{#1}
+\matratio: \long macro:#1->s_H^{#1}
+\repbufdens: \long macro:#1->[E_R^{#1}]
+== Matrices and vectors ==
+\nM: macro:->\boldsymbol {n}_{\mathcal {M}}
+\nO: macro:->\boldsymbol {n}_{\mathcal {O}}
+\etaM: macro:->\boldsymbol {\eta }_{\mathcal {M}}
+\etaO: macro:->\boldsymbol {\eta }_{\mathcal {O}}
+\JM: macro:->\dot {\boldsymbol {J}}_{\mathcal {M}}
+\JO: macro:->\dot {\boldsymbol {J}}_{\mathcal {O}}
+\muM: macro:->\overline {\boldsymbol {\mu }}_{\mathcal {M}}
+\muO: macro:->\overline {\boldsymbol {\mu }}_{\mathcal {O}}
+)

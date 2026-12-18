@@ -1,0 +1,9 @@
+% Goes through the rows of the symbol table. For each command it writes the
+% definition to the log and typesets the example. The command names come from
+% the table, so renaming a command needs no change here.
+\newcommand{\debgroup}[1]{\typeout{== #1 ==}}
+\newcommand{\debrow}[5]{%
+  \typeout{\string#1: \meaning#1}%
+  \setbox0\hbox{$#1#2$}%
+  \ifdim\wd0>0pt \else \typeout{NOTHING PRINTED}\fi
+}

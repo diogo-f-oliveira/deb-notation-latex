@@ -1,0 +1,158 @@
+% debtheory-doc.tex: manual of the debtheory package.
+%
+% Copyright 2026 Diogo F. Oliveira
+% This file may be distributed and/or modified under the conditions of the
+% LaTeX Project Public License, either version 1.3c of this license or (at
+% your option) any later version: https://www.latex-project.org/lppl.txt
+%
+% Build it with "l3build doc" in the repository root. The symbol table is
+% generated: to change it, edit spec/commands.csv.
+\documentclass[a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{array,booktabs,longtable}
+\usepackage{debtheory}
+\usepackage[colorlinks,allcolors=blue]{hyperref}
+
+% The version comes from the package, so it is set in one place only.
+\makeatletter
+\def\splitversion#1 #2 #3\relax{#2, #1}
+\newcommand{\packageversion}{\expandafter\expandafter\expandafter
+  \splitversion\csname ver@debtheory.sty\endcsname\relax}
+\makeatother
+
+\newcommand{\file}[1]{\texttt{#1}}
+\newcommand{\cmd}[1]{\texttt{\string#1}}
+
+% Layout of the symbol table. doc/debtheory-table.tex holds the rows.
+\newcommand{\debgroup}[1]{%
+  \addlinespace\multicolumn{5}{@{}l}{\textbf{#1}}\\*\addlinespace}
+\newcommand{\debrow}[5]{%
+  \texttt{\string#1\detokenize{#2}} & $#1#2$ & #3 & $#4$ & #5\\}
+% \input does not work inside a table; the TeX primitive behind it does.
+\makeatletter
+\newcommand{\tablerows}{\@@input debtheory-table.tex }
+\makeatother
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\title{The \file{debtheory} package\\[1ex]
+  \large Commands for Dynamic Energy Budget notation}
+\author{Diogo F. Oliveira}
+\date{\packageversion}
+
+\begin{document}
+\maketitle
+
+\noindent
+\file{debtheory} gives short commands for the symbols of Dynamic Energy
+Budget (DEB) theory that are slow to type by hand. It follows the notation
+document of Kooijman,
+\href{https://www.bio.vu.nl/thb/deb/deblab/bib/Kooy2010_n.pdf}{\emph{Notation
+of Dynamic Energy Budget theory for metabolic organisation}}, called ``the
+notation document'' below. Page numbers refer to the version dated
+2025/02/14; the linked file may be newer. The set is small on purpose: symbols that are easy to type, such as
+$E_H$ or $\kappa$, have no command of their own.
+
+Command names may still change before version 1.0.
+
+\section{Install}
+
+Put \file{debtheory.sty} in the same folder as the main \file{.tex} file of
+your paper. Nothing else is needed. On Overleaf, upload it to the project.
+
+The package loads \file{amsmath}, which every \TeX{} distribution includes.
+It works with \LaTeX{} (DVI), pdf\LaTeX, Xe\LaTeX{} and Lua\LaTeX.
+
+\subsection{Without a package file}
+
+\file{debtheory-macros.tex} holds the same commands for journals that want
+a single \file{.tex} file. Paste its content into the preamble, after your
+other \cmd{\usepackage} lines. Use this file or the package, not both.
+
+\section{Quick start}
+
+Load the package in the preamble, then use the commands in math:
+
+\begin{verbatim}
+\documentclass{article}
+\usepackage{debtheory}
+
+\begin{document}
+Assimilation is at most $\pAm$ per unit of structural surface area. A
+fraction $\kap{X}$ of the ingested energy $\pdot{X}$ is assimilated.
+
+The maximum structural length is
+\[ L_m = \frac{\kappa\pAm}{\pM}. \]
+The mass balance is
+\[ \boldsymbol{0} = \nM\JM + \nO\JO. \]
+\end{document}
+\end{verbatim}
+
+\noindent This prints:
+
+\begin{quote}
+Assimilation is at most $\pAm$ per unit of structural surface area. A
+fraction $\kap{X}$ of the ingested energy $\pdot{X}$ is assimilated.
+
+The maximum structural length is
+\[ L_m = \frac{\kappa\pAm}{\pM}. \]
+The mass balance is
+\[ \boldsymbol{0} = \nM\JM + \nO\JO. \]
+\end{quote}
+
+\begin{itemize}
+\item Some commands take an index in braces: \cmd{\kap}\verb|{X}| prints
+  $\kap{X}$, and \cmd{\kap}\verb|{R}| prints $\kap{R}$. Any index works.
+\item The commands work only in math, between \verb|$ $| or in an equation.
+\item For a symbol without a command, write plain \LaTeX{} and combine it
+  with the commands where useful.
+\end{itemize}
+
+\section{Symbol table}
+
+``Type'' shows what to type and ``Result'' what it prints. For commands with
+an index, the row shows one example, and $\ast$ in the meaning stands for
+the index.
+
+Dimensions use the symbols of the notation document (p.~7): $t$~time,
+$\#$~number (mole), $L$~length of the individual, $l$~length of the
+environment, $m$~mass, $e$~energy, $T$~temperature; -- means no dimension.
+
+``Source'' gives the pages of the notation document, whose numbered rules
+are under its heading ``Symbols''. ``AmP'' is the code of the Add-my-Pet
+collection, \url{https://github.com/add-my-pet}.
+
+\begin{longtable}{@{}l l P{5.4cm} l P{3.3cm}@{}}
+\toprule
+Type & Result & Meaning & Dimension & Source\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\tablerows
+\end{longtable}
+
+\section{Journals that do not accept custom macros}
+
+Some journals ask authors to remove their own commands before submitting.
+\TeX{} Live ships \file{de-macro}, which replaces them with plain
+\LaTeX. It needs Python installed.
+
+\begin{enumerate}
+\item Copy \file{debtheory.sty} and name the copy
+  \file{debtheory-private.sty}. \file{de-macro} replaces only commands from
+  files with a name ending in \file{-private.sty}.
+\item In your paper, change \verb|\usepackage{debtheory}| to
+  \verb|\usepackage{debtheory-private}|, and add
+  \verb|\usepackage{amsmath}| if it is not there yet.
+\item Run \verb|de-macro paper|.
+\item Submit \file{paper-clean.tex}.
+\end{enumerate}
+
+\section{License}
+
+Copyright 2026 Diogo F. Oliveira. Released under the \LaTeX{} Project Public
+License, version 1.3c or later.
+
+\end{document}

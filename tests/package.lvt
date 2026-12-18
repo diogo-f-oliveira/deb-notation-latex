@@ -1,0 +1,9 @@
+% Loads debtheory.sty and uses every command.
+\input{regression-test}
+\documentclass{article}
+\usepackage{debtheory}
+\input{debtheory-rows}
+\begin{document}
+\START
+\input{debtheory-table}
+\END

@@ -36,13 +36,16 @@ Read them before starting work.
 debtheory/
   AGENTS.md            shared rules for AI agents
   README.md            install, quick start, license
+  CONTRIBUTING.md      how to change a command and run the tests
   debtheory.sty        the package (generated)
   debtheory-macros.tex copy-in macros (generated)
   generate.lua         writes the generated files
   spec/                symbol spec; commands.csv is the command table
   docs/                decisions
   doc/debtheory-doc.tex   manual, symbol table generated from spec/
-  tests/               small .tex files, one per feature or option
+  doc/debtheory-table.tex   rows of the symbol table (generated)
+  tests/               l3build tests (.lvt, expected results .tlg) and
+                       standalone.lua
   sources/             notation PDF, thesis macros (git-ignored)
   build.lua            l3build config (tests + CTAN zip)
   .github/workflows/   CI: compile tests and manual on TeX Live
@@ -50,6 +53,11 @@ debtheory/
 
 ## Build and tests
 
+- `l3build check` runs the tests, `l3build doc` builds the manual and
+  `l3build ctan` makes the CTAN zip. `texlua tests/standalone.lua` checks
+  each output as a single file, and `de-macro`.
+- After changing a command, run `l3build save package copy-in` and review
+  the change in `tests/*.tlg` (`CONTRIBUTING.md`).
 - Use `l3build` with regression tests, run in GitHub Actions on a current
   TeX Live.
 - These engines must all work: LaTeX in DVI mode, pdfLaTeX, XeLaTeX and

@@ -3,6 +3,8 @@
 sources/
 # l3build output
 build/
+/debtheory-ctan.zip
+/doc/debtheory-doc.pdf
 
 ## Core latex/pdflatex auxiliary files:
 *.aux

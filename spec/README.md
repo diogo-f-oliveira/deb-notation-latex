@@ -5,7 +5,8 @@ package code. Status: **approved by the author on 2026-12-17.**
 
 Source: `sources/DEB_notation.pdf`, "Notation of Dynamic Energy Budget
 theory for metabolic organisation" (Kooijman), dated 2025/02/14 on its
-title page. Page numbers below are the printed page numbers in that
+title page ([online](https://www.bio.vu.nl/thb/deb/deblab/bib/Kooy2010_n.pdf);
+the online file may be newer). Page numbers below are the printed page numbers in that
 document (the title page is unnumbered, so printed page *n* is PDF page
 *n* + 1).
 
@@ -14,6 +15,7 @@ document (the title page is unnumbered, so printed page *n* is PDF page
 | File | Content |
 | --- | --- |
 | `rules.md` | The notation rules, indices, expressions, signs and dimension symbols, each with its section and page |
+| `commands.csv` | The package commands, one row each; `generate.lua` writes the package from it |
 | `symbols.csv` | The rows of the "List of frequently used symbols" (pp. 7–13) in scope: standard model and typified models |
 | `symbols-deferred.csv` | Rows left out: deferred (toxicology, isotopes, population), rarely used (`rare`) or not DEB-specific (`general`); same columns plus `scope`; see `docs/symbol-scope.md` |
 | `amp-names.csv` | Names used in the AmP and DEBtool code, each mapped to a symbol where one exists |
@@ -46,6 +48,24 @@ the order of the document. Nothing was added that the list does not
 print; symbols that are only built from the rules (for example
 `\{\dot{p}_{Xm}\}`) are not rows here and are discussed in
 `thesis-macros.md`.
+
+## `commands.csv`
+
+One row per command, in the order of the manual's symbol table.
+
+| Column | Meaning |
+| --- | --- |
+| `command` | Name, without the backslash |
+| `args` | Number of arguments, all mandatory |
+| `output` | What the command prints, in LaTeX; `#1` is the first argument |
+| `example` | Arguments for the manual and the tests, in braces, for example `{A}`. Empty for a command without arguments |
+| `group` | Heading in the symbol table |
+| `symbol_id` | `id` in `symbols.csv`. Empty if no row there fits |
+| `meaning` | Empty: looked up in `symbols.csv`, and the output must then be that row's symbol. Otherwise LaTeX text, in which `*` stands for the index |
+| `dim` | Empty: looked up in `symbols.csv` |
+| `source` | Needed when `meaning` is given. Empty: the page in `symbols.csv` |
+
+To rename, add or change a command, see [`CONTRIBUTING.md`](../CONTRIBUTING.md).
 
 ## `amp-names.csv`
 
