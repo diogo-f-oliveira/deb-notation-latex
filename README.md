@@ -4,7 +4,8 @@ Short commands for the symbols of Dynamic Energy Budget (DEB) theory, following
 [Kooijman's notation rules](https://www.bio.vu.nl/thb/deb/deblab/bib/Kooy2010_n.pdf)
 (version of 2025/02/14).
 
-**Status:** version 0.1.0, the first release, published for feedback. Command
+**Status:** [version 0.1.0](https://github.com/diogo-f-oliveira/deb-notation-latex/releases/tag/v0.1.0),
+the first release, published for feedback. Command
 names may still change before version 1.0.
 
 ## Install
@@ -69,8 +70,24 @@ and run the tests.
 
 ## Author and citation
 
-Written by Diogo F. Oliveira. A DOI for citing the package will be added
-here with the first release.
+Written by Diogo F. Oliveira. If you use the package, please cite it:
+
+> Oliveira, D. F. (2026). *debtheory: LaTeX commands for Dynamic Energy
+> Budget notation*. Zenodo. <https://doi.org/10.5281/zenodo.25391157>
+
+```bibtex
+@misc{debtheory,
+  author    = {Oliveira, Diogo F.},
+  title     = {debtheory: {LaTeX} commands for {Dynamic Energy Budget} notation},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25391157}
+}
+```
+
+This DOI covers all versions and opens the newest one. To cite one version,
+use its own DOI, listed on the Zenodo page; for 0.1.0 it is
+[10.5281/zenodo.25391158](https://doi.org/10.5281/zenodo.25391158).
 
 ## License
 
