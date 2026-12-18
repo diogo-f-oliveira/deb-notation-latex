@@ -55,11 +55,11 @@ follows from its rules: process `X`, index `m` for maximum, braces for
 | `\kdot{#1}` | `\dot{k}_{#1}` | `\kdot{J}`, `\kdot{M}` | `\kJ` |
 | `\mubar{#1}` | `\overline{\mu}_{#1}` | `\mubar{E}` | `\mub`, `\muX` |
 | `\kap{#1}` | `\kappa_{#1}` | `\kap{X}`, `\kap{R}` | same |
-| `\matlevel{#1}` | `E_H^{#1}` | `\matlevel{b}` | same |
-| `\vmatlevel{#1}` | `v_H^{#1}` | `\vmatlevel{b}` | `\vhb` |
-| `\umatlevel{#1}` | `u_H^{#1}` | `\umatlevel{b}` | |
-| `\Umatlevel{#1}` | `U_H^{#1}` | `\Umatlevel{b}` | |
-| `\Vmatlevel{#1}` (provisional) | `V_H^{#1}` | `\Vmatlevel{b}` | |
+| `\matlvl{#1}` | `E_H^{#1}` | `\matlvl{b}` | `\matlevel` |
+| `\vmatlvl{#1}` | `v_H^{#1}` | `\vmatlvl{b}` | `\vhb` |
+| `\umatlvl{#1}` | `u_H^{#1}` | `\umatlvl{b}` | |
+| `\Umatlvl{#1}` | `U_H^{#1}` | `\Umatlvl{b}` | |
+| `\Vmatlvl{#1}` (provisional) | `V_H^{#1}` | `\Vmatlvl{b}` | |
 | `\matratio{#1}` | `s_H^{#1}` | `\matratio{bp}` | |
 | `\repbufdens{#1}` | `[E_R^{#1}]` | `\repbufdens{j}` | |
 
@@ -90,18 +90,16 @@ With these, the mass balance on p. 13 is
 ## Names to decide with external feedback
 
 The author wants outside opinions before fixing the names. The main
-question is whether to shorten `dot` to `d`, `bar` to `b`, and `level` to
-`lvl` or `l`:
+question is whether to shorten `dot` to `d` and `bar` to `b`. `level` is
+already shortened to `lvl` (decided by the author, 2026-12-18).
 
 | Current | Shorter |
 | --- | --- |
 | `\pdot`, `\Jdot`, `\kdot` | `\pd`, `\Jd`, `\kd` |
 | `\mubar` | `\mub` (the thesis name) |
-| `\matlevel` | `\matlvl` or `\matl` |
-| `\vmatlevel`, `\umatlevel`, `\Umatlevel`, `\Vmatlevel` | `\vmatlvl`, … or `\vmatl`, … |
 | `\repbufdens` | `\repdens` |
 
-Also to decide: whether `\Vmatlevel` is needed, and the names of
+Also to decide: whether `\Vmatlvl` is needed, and the names of
 `\matratio` and `\vc`. `\vdot` is not available, because the
 `physics` package defines it.
 

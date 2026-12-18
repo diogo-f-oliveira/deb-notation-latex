@@ -19,11 +19,11 @@ Don't change this file in any respect.
 \kdot: \long macro:#1->\dot {k}_{#1}
 \mubar: \long macro:#1->\overline {\mu }_{#1}
 \kap: \long macro:#1->\kappa _{#1}
-\matlevel: \long macro:#1->E_H^{#1}
-\vmatlevel: \long macro:#1->v_H^{#1}
-\umatlevel: \long macro:#1->u_H^{#1}
-\Umatlevel: \long macro:#1->U_H^{#1}
-\Vmatlevel: \long macro:#1->V_H^{#1}
+\matlvl: \long macro:#1->E_H^{#1}
+\vmatlvl: \long macro:#1->v_H^{#1}
+\umatlvl: \long macro:#1->u_H^{#1}
+\Umatlvl: \long macro:#1->U_H^{#1}
+\Vmatlvl: \long macro:#1->V_H^{#1}
 \matratio: \long macro:#1->s_H^{#1}
 \repbufdens: \long macro:#1->[E_R^{#1}]
 == Matrices and vectors ==
