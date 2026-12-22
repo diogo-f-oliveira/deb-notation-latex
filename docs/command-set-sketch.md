@@ -123,4 +123,5 @@ Run on 2026-12-16 with TeX Live 2026:
   `\pXm`, `\Em`, `\rB` and `\Linf`. The extra core parameters of the
   typified models can also be written with the set or in plain LaTeX.
 
-Not tested: TeX Live 2022 (Editorial Manager).
+Tested on TeX Live 2022 (Editorial Manager) on 2026-12-22: all 31 commands
+work on the four engines, and `de-macro` expands them.

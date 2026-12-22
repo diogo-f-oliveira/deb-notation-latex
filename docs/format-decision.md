@@ -287,10 +287,15 @@ Tested with TeX Live 2026 on Windows:
    2026-12-16): the small command set in `docs/command-set-sketch.md`
    replaces it.
 
+## Decision (2026-12-22)
+
+**Oldest supported TeX Live: 2022**, to match Editorial Manager. Version
+0.1.0 passes all tests there, on all four engines. GitHub Actions runs the
+tests on TeX Live 2022 and on the current one.
+
 ## Open choices for the author
 
 1. Picker for a trimmed file: now, later, or not at all.
-2. Minimum TeX Live: 2022, to match Editorial Manager. Not tested yet.
-3. Journals not yet read: Proceedings of the Royal Society B, The
+2. Journals not yet read: Proceedings of the Royal Society B, The
    American Naturalist, Marine Ecology Progress Series. They need a manual
    check in a normal browser, as do the PLOS and Wiley template zips.
