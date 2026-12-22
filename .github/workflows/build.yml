@@ -10,9 +10,16 @@ permissions:
 
 jobs:
   build:
+    name: ${{ matrix.texlive }}
     runs-on: ubuntu-latest
-    # Full, current TeX Live, with Python for de-macro
-    container: texlive/texlive:latest
+    strategy:
+      # Let each version finish, so that one failure does not hide another.
+      fail-fast: false
+      matrix:
+        # The current TeX Live, and 2022, which Elsevier uses. Both images
+        # are full installations with Python for de-macro.
+        texlive: [latest, TL2022-historic]
+    container: texlive/texlive:${{ matrix.texlive }}
     steps:
       - uses: actions/checkout@v7
 
@@ -26,12 +33,15 @@ jobs:
         run: l3build check --show-log-on-error
 
       - name: Check each output as a single file, and de-macro
+        if: ${{ !cancelled() }}
         run: texlua tests/standalone.lua
 
       - name: Build the manual
+        if: ${{ !cancelled() }}
         run: l3build doc
 
       - uses: actions/upload-artifact@v7
+        if: matrix.texlive == 'latest'
         with:
           name: manual
           path: doc/debtheory-doc.pdf
