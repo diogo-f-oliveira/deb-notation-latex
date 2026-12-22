@@ -14,18 +14,18 @@ Don't change this file in any respect.
 \rB: macro:->\dot {r}_B
 \Linf: macro:->L_\infty 
 == Families with an index ==
-\pdot: \long macro:#1->\dot {p}_{#1}
-\Jdot: \long macro:#1->\dot {J}_{#1}
-\kdot: \long macro:#1->\dot {k}_{#1}
-\mubar: \long macro:#1->\overline {\mu }_{#1}
-\kap: \long macro:#1->\kappa _{#1}
-\matlvl: \long macro:#1->E_H^{#1}
-\vmatlvl: \long macro:#1->v_H^{#1}
-\umatlvl: \long macro:#1->u_H^{#1}
-\Umatlvl: \long macro:#1->U_H^{#1}
-\Vmatlvl: \long macro:#1->V_H^{#1}
-\matratio: \long macro:#1->s_H^{#1}
-\repbufdens: \long macro:#1->[E_R^{#1}]
+\pdot: macro:#1->\dot {p}_{#1}
+\Jdot: macro:#1->\dot {J}_{#1}
+\kdot: macro:#1->\dot {k}_{#1}
+\mubar: macro:#1->\overline {\mu }_{#1}
+\kap: macro:#1->\kappa _{#1}
+\matlvl: macro:#1->E_H^{#1}
+\vmatlvl: macro:#1->v_H^{#1}
+\umatlvl: macro:#1->u_H^{#1}
+\Umatlvl: macro:#1->U_H^{#1}
+\Vmatlvl: macro:#1->V_H^{#1}
+\matratio: macro:#1->s_H^{#1}
+\repbufdens: macro:#1->[E_R^{#1}]
 == Matrices and vectors ==
 \nM: macro:->\boldsymbol {n}_{\mathcal {M}}
 \nO: macro:->\boldsymbol {n}_{\mathcal {O}}
