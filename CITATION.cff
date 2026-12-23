@@ -9,8 +9,8 @@ authors:
   - family-names: Oliveira
     given-names: "Diogo F."
     orcid: "https://orcid.org/0000-0002-2675-8077"
-version: 0.1.0
-date-released: 2026-12-18
+version: 0.2.0
+date-released: 2026-12-23
 license: LPPL-1.3c
 repository-code: "https://github.com/diogo-f-oliveira/deb-notation-latex"
 keywords:

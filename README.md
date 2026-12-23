@@ -4,9 +4,8 @@ Short commands for the symbols of Dynamic Energy Budget (DEB) theory, following
 [Kooijman's notation rules](https://www.bio.vu.nl/thb/deb/deblab/bib/Kooy2010_n.pdf)
 (version of 2025/02/14).
 
-**Status:** [version 0.1.0](https://github.com/diogo-f-oliveira/deb-notation-latex/releases/tag/v0.1.0),
-the first release, published for feedback. Command
-names may still change before version 1.0.
+**Status:** [version 0.2.0](https://github.com/diogo-f-oliveira/deb-notation-latex/releases/tag/v0.2.0).
+Command names may still change before version 1.0.
 
 ## Install
 
@@ -109,8 +108,7 @@ Written by Diogo F. Oliveira. If you use the package, please cite it:
 ```
 
 This DOI covers all versions and opens the newest one. To cite one version,
-use its own DOI, listed on the Zenodo page; for 0.1.0 it is
-[10.5281/zenodo.25391158](https://doi.org/10.5281/zenodo.25391158).
+use its own DOI, listed on the Zenodo page.
 
 ## License
 

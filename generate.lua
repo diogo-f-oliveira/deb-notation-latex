@@ -8,8 +8,8 @@
 -- The columns of spec/commands.csv are explained in spec/README.md.
 
 -- Change both for a release, here and in CITATION.cff.
-local version = "v0.1.0"
-local date = "2026/12/18"
+local version = "v0.2.0"
+local date = "2026/12/23"
 
 local commands_file = "spec/commands.csv"
 local symbols_file = "spec/symbols.csv"
