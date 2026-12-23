@@ -1,0 +1,7 @@
+# Settings for latexmk, which editors such as VS Code run in this folder.
+# "l3build doc" does not use them.
+
+# Find debtheory.sty in the main folder.
+ensure_path('TEXINPUTS', '..');
+# Make a PDF with pdfLaTeX.
+$pdf_mode = 1;

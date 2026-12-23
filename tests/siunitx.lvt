@@ -1,0 +1,18 @@
+% Loads debtheory.sty with the siunitx option and uses every unit command.
+\input{regression-test}
+\documentclass{article}
+\usepackage[siunitx]{debtheory}
+\input{debtheory-rows}
+% The other commands are the same as without the option: skip them.
+\renewcommand{\debrow}[5]{}
+% With the option, the units work only inside \qty and \unit.
+\renewcommand{\debunitrow}[5]{%
+  \typeout{\string#1: \expandafter\debmeaning\meaning#1}%
+  \setbox0\hbox{\unit{#1}}%
+  \ifdim\wd0>0pt \else \typeout{NOTHING PRINTED}\fi
+  \setbox2\hbox{\unit[per-mode=symbol]{#1}}%
+}
+\begin{document}
+\START
+\input{debtheory-table}
+\END

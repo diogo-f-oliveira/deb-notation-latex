@@ -267,13 +267,30 @@ Tested with TeX Live 2026 on Windows:
   preamble), nothing is expanded. Without `amsmath` in the manuscript, the
   cleaned file does not compile.
 
+## The `siunitx` option
+
+**Decided by the author (2026-12-22), for version 0.2.0.** Before this, the
+package had no options and no unit commands.
+
+- Without the option, units are plain math, such as
+  `\mathrm{J\,d^{-1}\,cm^{-3}}`. They work with or without `siunitx`,
+  also inside `\qty` and `\unit`.
+- With `\usepackage[siunitx]{debtheory}`, the package loads `siunitx` and
+  defines the units with its macros, so that settings such as `per-mode`
+  apply. They then work only inside `\qty` and `\unit`.
+- The copy-in file has the plain units, and the `siunitx` versions as
+  comments.
+- `de-macro` skips a package loaded with an option, so authors remove the
+  option first and get the plain units. It ignores `\if` and uses the last
+  definition it reads, so `debtheory.sty` must define the plain units last.
+
 ## Questions from the kickoff plan
 
 | Question | Answer |
 | --- | --- |
 | Which journals, and what do their guides say about custom packages and `\input`? | See the summary table. Elsevier, Wiley and arXiv accept an uploaded `.sty`; PLOS wants one `.tex`; Nature Communications wants no personal macros. Three journals not read. |
 | Do arXiv and the main submission systems accept a local `.sty`? | arXiv and Elsevier: yes. Wiley: it asks for associated packages after acceptance. PLOS, OUP, Frontiers, PeerJ: silent. Nature Communications: asks to avoid nonstandard packages. |
-| Do users need options (short names, chemistry, units)? | Not for now (decided 2026-12-17): the agreed command set has no chemistry or unit commands, and `shortnames` is dropped. |
+| Do users need options (short names, chemistry, units)? | Only `siunitx`, for the unit commands (decided 2026-12-22). No chemistry commands, and `shortnames` is dropped. |
 | Should users be able to take only the symbols they use (a picker)? | No source read addresses it. It would be another generated output. Your call. |
 
 ## Decisions (2026-12-17)
@@ -282,8 +299,9 @@ Tested with TeX Live 2026 on Windows:
 2. **Copy-in variants:** one fixed `debtheory-macros.tex`.
 3. **Macro expansion:** `de-macro` with a renamed copy of the `.sty`,
    explained in the README; commands take mandatory arguments only.
-4. **Options:** none for now. `chem`, `units` and typography switches from
-   the kickoff plan can be added later. `shortnames` is dropped (decided
+4. **Options:** only `siunitx`, since 2026-12-22; see
+   [The `siunitx` option](#the-siunitx-option). `chem` and typography
+   switches from the kickoff plan can be added later. `shortnames` is dropped (decided
    2026-12-16): the small command set in `docs/command-set-sketch.md`
    replaces it.
 

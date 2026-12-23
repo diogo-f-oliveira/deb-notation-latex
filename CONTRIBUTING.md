@@ -12,12 +12,13 @@ Past decisions are in [`docs/`](docs). Every symbol needs a source.
 ## Change, add or rename a command
 
 1. Edit its row in `spec/commands.csv`.
-2. Run `l3build save package copy-in`, which records the new definitions
+2. Run `l3build save package copy-in siunitx`, which records the new definitions
    as the expected test results. Check the change in `tests/*.tlg`.
 3. Run `l3build check`.
 
 The README and the manual's quick start use `\pAm`, `\pM`, `\pdot`, `\kap`,
-`\nM`, `\nO`, `\JM` and `\JO` as examples. If one of these is renamed,
+`\nM`, `\nO`, `\JM` and `\JO` as examples, and their sections on units use
+`\pMunit` and list the commands that have a unit. If one of these is renamed,
 change the examples too.
 
 ## Build and test

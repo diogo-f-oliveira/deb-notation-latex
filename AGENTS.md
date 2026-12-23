@@ -28,7 +28,8 @@ Read them before starting work.
   symbol table from `spec/commands.csv`, one row per command. To add,
   rename or change a command, edit that file. `build.lua` runs the script.
 - Define commands with plain `\newcommand` and mandatory arguments only, so
-  `de-macro` can expand them. No package options for now.
+  `de-macro` can expand them. The only package option is `siunitx`, for
+  the unit commands.
 - Each output must work as a single file placed next to the main `.tex`,
   with no subfolders.
 
@@ -45,6 +46,7 @@ debtheory/
   docs/                decisions
   doc/debtheory-doc.tex   manual, symbol table generated from spec/
   doc/debtheory-table.tex   rows of the symbol table (generated)
+  doc/latexmkrc        lets editors compile the manual inside doc/
   tests/               l3build tests (.lvt, expected results .tlg) and
                        standalone.lua
   sources/             notation PDF, thesis macros (git-ignored)
@@ -57,8 +59,8 @@ debtheory/
 - `l3build check` runs the tests, `l3build doc` builds the manual and
   `l3build ctan` makes the CTAN zip. `texlua tests/standalone.lua` checks
   each output as a single file, and `de-macro`.
-- After changing a command, run `l3build save package copy-in` and review
-  the change in `tests/*.tlg` (`CONTRIBUTING.md`).
+- After changing a command, run `l3build save package copy-in siunitx` and
+  review the change in `tests/*.tlg` (`CONTRIBUTING.md`).
 - Use `l3build` with regression tests, run in GitHub Actions on a current
   TeX Live.
 - These engines must all work: LaTeX in DVI mode, pdfLaTeX, XeLaTeX and

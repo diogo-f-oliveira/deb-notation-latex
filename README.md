@@ -42,6 +42,26 @@ The mass balance is
 Some commands take an index in braces, such as `\kap{X}`. All commands
 work only in math. For symbols without a command, write plain LaTeX.
 
+### Units
+
+Each of the commands `\pAm`, `\pXm`, `\pM`, `\pT`, `\EG`, `\Em`, `\vc`,
+`\ha`, `\rB` and `\Linf` has a second command for its usual unit,
+with `unit` added to the name:
+
+```latex
+$\pM = 18\,\pMunit$   % 18 J d^-1 cm^-3
+```
+
+To let [`siunitx`](https://ctan.org/pkg/siunitx) format the units, load the
+package with the `siunitx` option. The unit commands then work only inside
+`\qty` and `\unit`:
+
+```latex
+\usepackage[siunitx]{debtheory}
+...
+\qty{18}{\pMunit}
+```
+
 The manual, [`doc/debtheory-doc.tex`](https://github.com/diogo-f-oliveira/deb-notation-latex/blob/main/doc/debtheory-doc.tex), lists every
 command with its result, meaning, dimension and source.
 
@@ -55,7 +75,10 @@ their definitions. It needs Python installed.
 1. Copy `debtheory.sty` and name the copy `debtheory-private.sty`.
 2. In your manuscript, change `\usepackage{debtheory}` to
    `\usepackage{debtheory-private}`, and add `\usepackage{amsmath}` if it
-   is not there yet.
+   is not there yet. If you use the `siunitx` option, remove it, because
+   `de-macro` skips packages loaded with options, and add
+   `\usepackage{siunitx}`. The units are then replaced by their plain form,
+   so `siunitx` settings such as `per-mode` no longer change them.
 3. Run `de-macro paper`.
 4. Submit `paper-clean.tex`. Every DEB command is replaced by plain LaTeX,
    and the `\usepackage{debtheory-private}` line is gone.

@@ -21,7 +21,11 @@ write, not one per symbol.
   notation document.
 - This set replaces the `shortnames` option of the kickoff plan.
 
-## The set: 31 commands
+- Unit commands (decided 2026-12-22, for version 0.2.0): each fixed symbol
+  except `\Fm` has a second command for its usual unit; see
+  [Units](#units-10).
+
+## The set: 31 symbol commands and 10 unit commands
 
 ### Fixed symbols (11)
 
@@ -89,6 +93,32 @@ compounds (p. 4).
 With these, the mass balance on p. 13 is
 `\boldsymbol{0} = \nM\JM + \nO\JO`.
 
+### Units (10)
+
+The name is the symbol command plus `unit`, so there is no unit to
+remember.
+
+| Command | Output |
+| --- | --- |
+| `\pAmunit`, `\pXmunit`, `\pTunit` | J d⁻¹ cm⁻² |
+| `\pMunit` | J d⁻¹ cm⁻³ |
+| `\EGunit`, `\Emunit` | J cm⁻³ |
+| `\vcunit` | cm d⁻¹ |
+| `\haunit` | d⁻² |
+| `\rBunit` | d⁻¹ |
+| `\Linfunit` | cm |
+
+- The units are those of the AmP code (`spec/amp-names.csv`), with the
+  unit symbols of the notation document (p. 14).
+- `\Fm` has no unit command for now (decided 2026-12-22). Its dimension is
+  `l^{2 or 3}L^{-2}t^{-1}` (p. 8), so the unit depends on the environment:
+  the AmP unit, l d⁻¹ cm⁻², fits only a volume.
+- The families have no unit commands: their units are short to type, for
+  example `d^{-1}` for `\kdot{J}` and `J` for `\matlvl{b}`.
+- One command with an argument, `\DEBunit{pM}`, was tried and rejected.
+  It needs `\csname`, which `de-macro` does not expand, so the cleaned
+  file does not compile.
+
 ## Names to decide with external feedback
 
 The author wants outside opinions before fixing the names. The main
@@ -101,7 +131,7 @@ already shortened to `lvl` (decided by the author, 2026-12-18).
 | `\mubar` | `\mub` |
 | `\repbufdens` | `\repdens` |
 
-Also to decide: whether `\Vmatlvl` is needed, and the names of
+Also to decide: the ending `unit` of the unit commands, whether `\Vmatlvl` is needed, and the names of
 `\matratio` and `\vc`. `\vdot` is not available, because the
 `physics` package defines it.
 

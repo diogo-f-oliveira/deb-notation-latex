@@ -1,0 +1,18 @@
+This is a generated file for the l3build validation system.
+Don't change this file in any respect.
+(debtheory-table.tex
+== Fixed symbols ==
+== Families with an index ==
+== Matrices and vectors ==
+== Units ==
+\pAmunit: macro:->\joule \per \day \per \centi \metre \tothe {2}
+\pXmunit: macro:->\joule \per \day \per \centi \metre \tothe {2}
+\pMunit: macro:->\joule \per \day \per \centi \metre \tothe {3}
+\pTunit: macro:->\joule \per \day \per \centi \metre \tothe {2}
+\EGunit: macro:->\joule \per \centi \metre \tothe {3}
+\Emunit: macro:->\joule \per \centi \metre \tothe {3}
+\vcunit: macro:->\centi \metre \per \day 
+\haunit: macro:->\per \day \tothe {2}
+\rBunit: macro:->\per \day 
+\Linfunit: macro:->\centi \metre 
+)

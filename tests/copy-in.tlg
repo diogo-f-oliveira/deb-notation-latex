@@ -35,4 +35,15 @@ Don't change this file in any respect.
 \JO: macro:->\dot {\boldsymbol {J}}_{\mathcal {O}}
 \muM: macro:->\overline {\boldsymbol {\mu }}_{\mathcal {M}}
 \muO: macro:->\overline {\boldsymbol {\mu }}_{\mathcal {O}}
+== Units ==
+\pAmunit: macro:->\mathrm {J\,d^{-1}\,cm^{-2}}
+\pXmunit: macro:->\mathrm {J\,d^{-1}\,cm^{-2}}
+\pMunit: macro:->\mathrm {J\,d^{-1}\,cm^{-3}}
+\pTunit: macro:->\mathrm {J\,d^{-1}\,cm^{-2}}
+\EGunit: macro:->\mathrm {J\,cm^{-3}}
+\Emunit: macro:->\mathrm {J\,cm^{-3}}
+\vcunit: macro:->\mathrm {cm\,d^{-1}}
+\haunit: macro:->\mathrm {d^{-2}}
+\rBunit: macro:->\mathrm {d^{-1}}
+\Linfunit: macro:->\mathrm {cm}
 )

@@ -3,7 +3,9 @@
 -- for de-macro). It works in build/standalone and checks that:
 --   1. each output works as the only file beside a paper, on four engines;
 --   2. the copy-in file also works when pasted into the paper;
---   3. de-macro, used as README.md explains, replaces every command and
+--   3. the units work inside \qty and \unit, with and without the siunitx
+--      option, and with the siunitx lines of the copy-in file;
+--   4. de-macro, used as README.md explains, replaces every command and
 --      leaves the printed result unchanged.
 
 local lfs = require("lfs")
@@ -66,11 +68,26 @@ local function paper(preamble)
   return table.concat(lines, "\n")
 end
 
-local function compile_all(name, preamble, file)
+-- A short paper that uses every unit command through siunitx.
+local function units_paper(preamble)
+  local lines = { "\\documentclass{article}", preamble,
+    "\\begin{document}" }
+  for _, row in ipairs(commands) do
+    if row.is_unit then
+      lines[#lines + 1] = "Text \\qty{18}{\\" .. row.command .. "} and "
+        .. "$x = \\qty{18}{\\" .. row.command .. "}$ in \\unit{\\"
+        .. row.command .. "}.\n"
+    end
+  end
+  lines[#lines + 1] = "\\end{document}\n"
+  return table.concat(lines, "\n")
+end
+
+local function compile_all(name, preamble, file, make_paper)
   for _, engine in ipairs(engines) do
     enter(name .. "-" .. engine)
     if file then write_file(file, read_file(root .. "/" .. file)) end
-    write_file("paper.tex", paper(preamble))
+    write_file("paper.tex", (make_paper or paper)(preamble))
     run(engine .. " -interaction=nonstopmode -halt-on-error paper", "output")
     print("ok: " .. name .. ", " .. engine)
   end
@@ -79,6 +96,15 @@ end
 compile_all("package", "\\usepackage{debtheory}", "debtheory.sty")
 compile_all("copy-in", "\\input{debtheory-macros}", "debtheory-macros.tex")
 compile_all("pasted", read_file("debtheory-macros.tex"))
+compile_all("units-plain", "\\usepackage{siunitx}\n\\usepackage{debtheory}",
+  "debtheory.sty", units_paper)
+compile_all("units-siunitx", "\\usepackage[siunitx]{debtheory}",
+  "debtheory.sty", units_paper)
+local uncommented, count = read_file(root .. "/debtheory-macros.tex")
+  :gsub("%% (\\renewcommand)", "%1")
+assert(count > 0, "the copy-in file has no siunitx lines")
+compile_all("units-pasted", "\\usepackage{siunitx}\n" .. uncommented, nil,
+  units_paper)
 
 enter("de-macro")
 write_file("debtheory-private.sty", read_file(root .. "/debtheory.sty"))

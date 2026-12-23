@@ -5,7 +5,8 @@
 % LaTeX Project Public License, either version 1.3c of this license or (at
 % your option) any later version: https://www.latex-project.org/lppl.txt
 %
-% Build it with "l3build doc" in the repository root. The symbol table is
+% Build it with "l3build doc" in the repository root, or with latexmk in this
+% folder (doc/latexmkrc tells it where debtheory.sty is). The symbol table is
 % generated: to change it, edit spec/commands.csv.
 \documentclass[a4paper]{article}
 \usepackage[T1]{fontenc}
@@ -30,6 +31,7 @@
   \addlinespace\multicolumn{5}{@{}l}{\textbf{#1}}\\*\addlinespace}
 \newcommand{\debrow}[5]{%
   \texttt{\string#1\detokenize{#2}} & $#1#2$ & #3 & $#4$ & #5\\}
+\newcommand{\debunitrow}{\debrow}
 % \input does not work inside a table; the TeX primitive behind it does.
 \makeatletter
 \newcommand{\tablerows}{\@@input debtheory-table.tex }
@@ -109,6 +111,35 @@ The mass balance is
   with the commands where useful.
 \end{itemize}
 
+\section{Units}
+
+The commands listed under ``Units'' in the symbol table print the usual unit
+of a parameter. The name is that of the symbol, plus \texttt{unit}:
+
+\begin{quote}
+\verb|$\pM = 18\,\pMunit$| prints $\pM = 18\,\pMunit$.
+\end{quote}
+
+\noindent For another unit, type it yourself. $\Fm$ has
+no unit command, because its unit depends on whether the environment is
+measured as an area or a volume.
+
+\subsection{With \file{siunitx}}
+
+To let \file{siunitx} format the units, load the package with the option
+\texttt{siunitx}:
+
+\begin{verbatim}
+\usepackage[siunitx]{debtheory}
+\end{verbatim}
+
+\noindent The unit commands then work only inside \cmd{\qty} and
+\cmd{\unit}, for example \verb|\qty{18}{\pMunit}|, and follow settings such
+as \texttt{per-mode}.
+
+In \file{debtheory-macros.tex}, the \file{siunitx} versions are in comments
+at the end of the file.
+
 \section{Symbol table}
 
 ``Type'' shows what to type and ``Result'' what it prints. For commands with
@@ -123,7 +154,7 @@ environment, $m$~mass, $e$~energy, $T$~temperature; -- means no dimension.
 are under its heading ``Symbols''. ``AmP'' is the code of the Add-my-Pet
 collection, \url{https://github.com/add-my-pet}.
 
-\begin{longtable}{@{}l l P{5.4cm} l P{3.3cm}@{}}
+\begin{longtable}{@{}l l P{4.7cm} l P{3.3cm}@{}}
 \toprule
 Type & Result & Meaning & Dimension & Source\\
 \midrule
@@ -145,7 +176,10 @@ Some journals ask authors to remove their own commands before submitting.
   files with a name ending in \file{-private.sty}.
 \item In your paper, change \verb|\usepackage{debtheory}| to
   \verb|\usepackage{debtheory-private}|, and add
-  \verb|\usepackage{amsmath}| if it is not there yet.
+  \verb|\usepackage{amsmath}| if it is not there yet. If you use the
+  \texttt{siunitx} option, remove it, because \file{de-macro} skips packages
+  loaded with options, and add \verb|\usepackage{siunitx}|. The units are
+  then replaced by their plain form.
 \item Run \verb|de-macro paper|.
 \item Submit \file{paper-clean.tex}.
 \end{enumerate}

@@ -63,6 +63,13 @@ One row per command, in the order of the manual's symbol table.
 | `meaning` | Empty: looked up in `symbols.csv`, and the output must then be that row's symbol. Otherwise LaTeX text, in which `*` stands for the index |
 | `dim` | Empty: looked up in `symbols.csv` |
 | `source` | Needed when `meaning` is given. Empty: the page in `symbols.csv` |
+| `unit` | Usual unit, for example `J d^{-1} cm^{-3}`. Makes a second command, named after this one plus `unit`. Only for commands without arguments. Empty: no unit command |
+| `unit_source` | Needed when `unit` is given |
+
+`generate.lua` knows the units `J`, `d` and `cm`. For another one, add
+its `siunitx` name to the list there. The units are those of the AmP code
+(`units` in `amp-names.csv`), written with the unit symbols of the notation
+document (p. 14).
 
 To rename, add or change a command, see [`CONTRIBUTING.md`](../CONTRIBUTING.md).
 

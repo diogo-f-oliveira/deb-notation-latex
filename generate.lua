@@ -136,10 +136,38 @@ local function check_arguments(row)
   end
 end
 
+-- Units are written once, in plain form, for example "J d^{-1} cm^{-3}".
+-- The siunitx version is built from it with these names.
+local siunitx_names = {
+  J = "\\joule", d = "\\day", cm = "\\centi\\metre",
+}
+
+-- Return a unit as plain math and as siunitx macros.
+local function convert_unit(unit, where)
+  local plain, siunitx = {}, {}
+  for part in unit:gmatch("%S+") do
+    local name, power = part:match("^(%a+)%^{(%-?%d+)}$")
+    name, power = name or part, tonumber(power or 1)
+    local macro = siunitx_names[name]
+    if not macro or power == 0 then
+      fail("%s: cannot read '%s' in the unit '%s'", where, part, unit)
+    end
+    plain[#plain + 1] = part
+    siunitx[#siunitx + 1] = (power < 0 and "\\per" or "") .. macro
+      .. (math.abs(power) > 1
+        and "\\tothe{" .. math.tointeger(math.abs(power)) .. "}" or "")
+  end
+  return "\\mathrm{" .. table.concat(plain, "\\,") .. "}",
+    table.concat(siunitx)
+end
+
 local definitions, table_rows = {}, {}
+local units, unit_rows = {}, {}
+local plain_units, siunitx_units, copied_units = {}, {}, {}
 local seen, group = {}, nil
 local commands = read_csv(commands_file, { "command", "args", "output",
-  "example", "group", "symbol_id", "meaning", "dim", "source" })
+  "example", "group", "symbol_id", "meaning", "dim", "source", "unit",
+  "unit_source" })
 
 for _, row in ipairs(commands) do
   -- The name, as \name
@@ -199,6 +227,42 @@ for _, row in ipairs(commands) do
   end
   table_rows[#table_rows + 1] = "\\debrow{\\" .. row.command .. "}{"
     .. row.example .. "}{" .. meaning .. "}{" .. dim .. "}{" .. source .. "}"
+
+  -- A row with a unit also makes the command \<name>unit.
+  if row.unit ~= "" then
+    if row.args ~= "0" then
+      fail("%s: only a command without arguments can have a unit", row.where)
+    end
+    if row.unit_source == "" then
+      fail("%s: the unit needs a source", row.where)
+    end
+    local name = row.command .. "unit"
+    local plain, siunitx = convert_unit(row.unit, row.where)
+    units[#units + 1] = { command = name, example = "", where = row.where,
+      is_unit = true }
+    plain_units[#plain_units + 1] =
+      "\\newcommand{\\" .. name .. "}{" .. plain .. "}"
+    siunitx_units[#siunitx_units + 1] =
+      "\\newcommand{\\" .. name .. "}{" .. siunitx .. "}"
+    copied_units[#copied_units + 1] =
+      "% \\renewcommand{\\" .. name .. "}{" .. siunitx .. "}"
+    unit_rows[#unit_rows + 1] = "\\debunitrow{\\" .. name .. "}{}{unit of $\\"
+      .. row.command .. "$}{" .. dim .. "}{"
+      .. row.unit_source:gsub("(pp?%.) ", "%1~") .. "}"
+  end
+end
+
+-- Unit commands come last, in the returned list and in the symbol table.
+for _, unit in ipairs(units) do
+  if seen[unit.command] then
+    fail("%s: the unit command '%s' has the name of a command on %s",
+      unit.where, unit.command, seen[unit.command])
+  end
+  commands[#commands + 1] = unit
+end
+if #units > 0 then
+  table_rows[#table_rows + 1] = "\\debgroup{Units}"
+  table.move(unit_rows, 1, #unit_rows, #table_rows + 1, table_rows)
 end
 
 local license = [[
@@ -218,8 +282,19 @@ write_file("debtheory.sty",
   .. "\\NeedsTeXFormat{LaTeX2e}\n"
   .. "\\ProvidesPackage{debtheory}[" .. date .. " " .. version
   .. " Dynamic Energy Budget notation]\n"
+  .. "\\newif\\ifdebtheory@siunitx\n"
+  .. "\\DeclareOption{siunitx}{\\debtheory@siunitxtrue}\n"
+  .. "\\ProcessOptions\\relax\n"
   .. "\\RequirePackage{amsmath}\n"
-  .. body .. "\\endinput\n")
+  .. body
+  .. "% Units. de-macro ignores \\if and uses the last definition it reads, so\n"
+  .. "% the plain units must come last.\n"
+  .. "\\ifdebtheory@siunitx\n"
+  .. "\\RequirePackage{siunitx}\n"
+  .. table.concat(siunitx_units, "\n") .. "\n"
+  .. "\\else\n"
+  .. table.concat(plain_units, "\n") .. "\n"
+  .. "\\fi\n\\endinput\n")
 
 write_file("debtheory-macros.tex",
   "% debtheory-macros.tex " .. version .. ": commands for DEB notation\n"
@@ -227,12 +302,19 @@ write_file("debtheory-macros.tex",
   .. "%\n% Paste this file into the preamble of your paper, after your other\n"
   .. "% \\usepackage lines, or load it there with \\input{debtheory-macros}.\n"
   .. "\\usepackage{amsmath}\n"
-  .. body)
+  .. body
+  .. "% Units\n"
+  .. table.concat(plain_units, "\n") .. "\n"
+  .. "% To let siunitx format the units, load siunitx before this point and\n"
+  .. "% remove the \"% \" from the lines below. The units then work only inside\n"
+  .. "% \\qty and \\unit.\n"
+  .. table.concat(copied_units, "\n") .. "\n")
 
 write_file("doc/debtheory-table.tex",
   "% debtheory-table.tex " .. version .. ": rows of the symbol table\n"
   .. license
   .. "%\n% \\debrow{command}{example arguments}{meaning}{dimension}{source}\n"
+  .. "% \\debunitrow: the same, for the unit commands\n"
   .. table.concat(table_rows, "\n") .. "\n")
 
 return commands
